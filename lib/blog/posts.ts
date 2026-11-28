@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "amsterdam-light-festival-2026",
+    title: "Amsterdam Light Festival 2026/27: dates, how to see it and how to reach the canals",
+    description:
+      "Amsterdam Light Festival runs 26 Nov to 17 Jan, lights on 16:30 to 23:00. Walk, boat or bike, and how to reach the canal route from Schiphol or by car.",
+    published: "2026-11-28",
+    readMinutes: 6,
+    tags: ["Light festival", "Amsterdam", "Netherlands", "City break", "Winter"],
+    photo: "amsterdamZuiderkerk",
+  },
+  {
     slug: "brussels-winter-wonders-2026",
     title: "Brussels Winter Wonders 2026: dates, what to try and how to reach the Grand-Place",
     description:
