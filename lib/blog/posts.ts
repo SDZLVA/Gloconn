@@ -46,6 +46,16 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     photo: "amsterdamZuiderkerk",
   },
   {
+    slug: "tallinn-christmas-market-2026",
+    title: "Tallinn Christmas Market 2026/27: dates, food, flights and how to reach Town Hall Square",
+    description:
+      "Market open 20 Nov to 6 Jan on Town Hall Square. What to eat, flights and ferries from five cities, and how to reach the Old Town by tram or car.",
+    published: "2026-11-29",
+    readMinutes: 6,
+    tags: ["Tallinn", "Estonia", "Christmas", "Markets", "Winter"],
+    photo: "tallinnAerialNight",
+  },
+  {
     slug: "brussels-winter-wonders-2026",
     title: "Brussels Winter Wonders 2026: dates, what to try and how to reach the Grand-Place",
     description:
