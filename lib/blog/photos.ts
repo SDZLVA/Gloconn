@@ -81,6 +81,9 @@ export const PHOTOS = {
   amsterdamZuiderkerk: { id: "photo-1636847784498-e245767076b0", alt: "The Zuiderkerk tower lit up at night above a canal in Amsterdam", by: "Mert Ceyhan", page: `${U}CLWmwUPScXM` },
   amsterdamBridgeTree: { id: "photo-1672826708086-b81f36475519", alt: "A lit-up bridge and tree over a canal in Amsterdam at night", by: "Artem Shuba", page: `${U}I6I_cbOn_rc` },
   amsterdamCanalDusk: { id: "photo-1512470876302-972faa2aa9a4", alt: "A canal lined with historic buildings in Amsterdam at dusk", by: "Azhar J", page: `${U}t2hgHV1R7_g` },
+  // Blog post rovaniemi-santa-claus-village-2026 (checked 2026-11-30: Free to use under the Unsplash License; both pages tagged Rovaniemi, Finland).
+  rovaniemiCabinLights: { id: "photo-1645020456013-c4e693da0bbf", alt: "Snow-covered log cabins lit with Christmas lights in the forest in Rovaniemi, Finland", by: "Roman Protsyshyn", page: `${U}sONokkSBDZA` },
+  rovaniemiSnowCabins: { id: "photo-1586125916870-958d645d407e", alt: "Aerial view of cabins among snow-covered trees near Rovaniemi, Finland", by: "Mark Blackwell", page: `${U}p_Bhl4Xf1uk` },
 } satisfies Record<string, BlogPhoto>;
 
 export type PhotoKey = keyof typeof PHOTOS;

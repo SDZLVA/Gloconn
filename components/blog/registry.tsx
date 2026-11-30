@@ -1,4 +1,5 @@
 import { PHOTOS, Photo } from "@/components/blog/Photo";
+import { RovaniemiSantaClausVillage2026 } from "@/components/blog/posts/RovaniemiSantaClausVillage2026";
 import { DubaiShoppingFestival2026 } from "@/components/blog/posts/DubaiShoppingFestival2026";
 import { EdinburghChristmasHogmanay2026 } from "@/components/blog/posts/EdinburghChristmasHogmanay2026";
 import { TromsoPolarNight2026 } from "@/components/blog/posts/TromsoPolarNight2026";
@@ -18,6 +19,10 @@ export const POSTS: Record<
   string,
   { Body: (props: { today: string }) => React.ReactNode; Hero?: (props: { priority?: boolean; credit?: boolean }) => React.ReactNode }
 > = {
+  "rovaniemi-santa-claus-village-2026": {
+    Body: RovaniemiSantaClausVillage2026,
+    Hero: (props) => <Photo photo={PHOTOS.rovaniemiCabinLights} {...props} />,
+  },
   "amsterdam-light-festival-2026": {
     Body: AmsterdamLightFestival2026,
     Hero: (props) => <Photo photo={PHOTOS.amsterdamZuiderkerk} {...props} />,

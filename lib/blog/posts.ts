@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "rovaniemi-santa-claus-village-2026",
+    title: "Rovaniemi Santa Claus Village 2026/27: dates, flights and how to reach the Arctic Circle",
+    description:
+      "Santa Claus Office opens 30 Nov, daily 08:00 to 20:00 to 3 Jan. Flights from London, Paris, Berlin and more, and how to reach the village from the airport.",
+    published: "2026-11-30",
+    readMinutes: 6,
+    tags: ["Lapland", "Rovaniemi", "Finland", "Christmas", "Winter"],
+    photo: "rovaniemiCabinLights",
+  },
+  {
     slug: "amsterdam-light-festival-2026",
     title: "Amsterdam Light Festival 2026/27: dates, how to see it and how to reach the canals",
     description:
