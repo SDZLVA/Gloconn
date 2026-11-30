@@ -12,6 +12,7 @@ import { CheapWeekendTripsFromMilanWinter } from "@/components/blog/posts/CheapW
 import { PragueChristmasMarkets2026 } from "@/components/blog/posts/PragueChristmasMarkets2026";
 import { ViennaChristmasMarkets2026 } from "@/components/blog/posts/ViennaChristmasMarkets2026";
 import { StrasbourgChristmasMarket2026 } from "@/components/blog/posts/StrasbourgChristmasMarket2026";
+import { TallinnChristmasMarket2026 } from "@/components/blog/posts/TallinnChristmasMarket2026";
 
 /** Milestone 63 — post slug → its body and header photo. Add new posts here and in lib/blog/posts.ts. */
 export const POSTS: Record<
@@ -21,6 +22,10 @@ export const POSTS: Record<
   "amsterdam-light-festival-2026": {
     Body: AmsterdamLightFestival2026,
     Hero: (props) => <Photo photo={PHOTOS.amsterdamZuiderkerk} {...props} />,
+  },
+  "tallinn-christmas-market-2026": {
+    Body: TallinnChristmasMarket2026,
+    Hero: (props) => <Photo photo={PHOTOS.tallinnAerialNight} {...props} />,
   },
   "brussels-winter-wonders-2026": {
     Body: BrusselsWinterWonders2026,
