@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "new-york-rockefeller-tree-2026",
+    title: "New York Rockefeller Christmas Tree 2026: lighting on 2 Dec, flights and how to reach the tree",
+    description:
+      "Rockefeller tree lit Wed 2 Dec, then nightly to 9 Jan. Flights from five cities, plus how to reach it from JFK, Newark, the subway or by car.",
+    published: "2026-12-01",
+    readMinutes: 6,
+    tags: ["New York", "USA", "Christmas", "City break", "Winter"],
+    photo: "newYorkTreeNight",
+  },
+  {
     slug: "rovaniemi-santa-claus-village-2026",
     title: "Rovaniemi Santa Claus Village 2026/27: dates, flights and how to reach the Arctic Circle",
     description:
