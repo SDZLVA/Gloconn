@@ -11,10 +11,19 @@ export const MONTH_NAMES = ["January", "February", "March", "April", "May", "Jun
 /** The root layout adds " — Glooconn" (11 characters). Google shows about 60 characters. */
 const TITLE_ROOM = 49;
 
-/** Search-result title (before the site-name suffix) that stays short enough not to be cut off. */
+/**
+ * Search-result title (before the site-name suffix) that stays short enough not to be cut off.
+ * Leads with "Best time to visit" because that is the query most people type (Search Console,
+ * Dec 2026: "best time to visit zanzibar" had 2,640 impressions and no clicks under the old title).
+ */
 export function seoTitle(d: Pick<Destination, "name">): string {
-  const options = [`${d.name} travel guide: best time, sights, flights`, `${d.name} travel guide: best time and flights`, `${d.name} travel guide`];
-  return options.find((t) => t.length <= TITLE_ROOM) ?? options[2];
+  const options = [
+    `Best time to visit ${d.name}: guide and flights`,
+    `${d.name}: best time to visit and flights`,
+    `${d.name}: best time to visit`,
+    `${d.name} travel guide`,
+  ];
+  return options.find((t) => t.length <= TITLE_ROOM) ?? options[3];
 }
 
 /** Groups months (1–12) into runs of consecutive months; December and January join into one run. */
