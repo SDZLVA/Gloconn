@@ -88,6 +88,10 @@ export const PHOTOS = {
   // Blog post rovaniemi-santa-claus-village-2026 (checked 2026-11-30: Free to use under the Unsplash License; both pages tagged Rovaniemi, Finland).
   rovaniemiCabinLights: { id: "photo-1645020456013-c4e693da0bbf", alt: "Snow-covered log cabins lit with Christmas lights in the forest in Rovaniemi, Finland", by: "Roman Protsyshyn", page: `${U}sONokkSBDZA` },
   rovaniemiSnowCabins: { id: "photo-1586125916870-958d645d407e", alt: "Aerial view of cabins among snow-covered trees near Rovaniemi, Finland", by: "Mark Blackwell", page: `${U}p_Bhl4Xf1uk` },
+  // Blog buffer post quebec-city-german-christmas-market-2026 (checked 2026-11-21: Free to use under the Unsplash License).
+  quebecCastle: { id: "photo-1576771304215-6d4d30f7bb63", alt: "Large castle-style hotel and old buildings in Old Quebec in winter", by: "Timothée Geenens", page: `${U}p5XgTYTFEaU` },
+  quebecSnowStreet: { id: "photo-1764911866779-eb31067c0e5f", alt: "People walking along a snowy street in a historic town centre", by: "Deep Doshi", page: `${U}PXAIdRZ4MWY` },
+  quebecCobbles: { id: "photo-1695592616856-86cdc32e12d1", alt: "Cobblestone street lined with old stone buildings in Old Quebec", by: "Nicholas Laurenzio", page: `${U}ayT22Q870aw` },
 } satisfies Record<string, BlogPhoto>;
 
 export type PhotoKey = keyof typeof PHOTOS;

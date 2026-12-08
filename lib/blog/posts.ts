@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "quebec-city-german-christmas-market-2026",
+    title: "Quebec City German Christmas Market 2026: dates, sites and how to get there",
+    description:
+      "Quebec City's German Christmas Market runs 19 Nov to 23 Dec 2026 in Old Quebec. Dates, sites, and how to reach it from the airport, by train or by car.",
+    published: "2026-12-03",
+    readMinutes: 6,
+    tags: ["Christmas markets", "Quebec City", "Canada", "City break"],
+    photo: "quebecCastle",
+  },
+  {
     slug: "rovaniemi-santa-claus-village-2026",
     title: "Rovaniemi Santa Claus Village 2026/27: dates, flights and how to reach the Arctic Circle",
     description:
