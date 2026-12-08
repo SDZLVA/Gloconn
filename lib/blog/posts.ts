@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "marrakech-agadir-winter-sun-december-2026",
+    title: "Marrakech and Agadir winter sun: December weather, airport transfers and where to stay",
+    description:
+      "Marrakech and Agadir in December: about 20 °C days and 7 hours of sun. How to reach the medina from the airport by bus or taxi, plus hotel tips.",
+    published: "2026-12-04",
+    readMinutes: 6,
+    tags: ["Winter sun", "Marrakech", "Agadir", "Morocco"],
+    photo: "marrakechMarket",
+  },
+  {
     slug: "rovaniemi-santa-claus-village-2026",
     title: "Rovaniemi Santa Claus Village 2026/27: dates, flights and how to reach the Arctic Circle",
     description:
