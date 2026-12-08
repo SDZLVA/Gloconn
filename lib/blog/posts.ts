@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "japan-winter-lights-tokyo-sapporo-2026",
+    title: "Japan winter lights 2026: Tokyo and Sapporo illuminations, and how to get there",
+    description:
+      "Tokyo and Sapporo light up for winter: dates for the main illuminations and the Sapporo Snow Festival, plus airport transfers and a Hakone day trip.",
+    published: "2026-12-07",
+    readMinutes: 7,
+    tags: ["Winter lights", "Tokyo", "Sapporo", "Japan"],
+    photo: "japanLights",
+  },
+  {
     slug: "rovaniemi-santa-claus-village-2026",
     title: "Rovaniemi Santa Claus Village 2026/27: dates, flights and how to reach the Arctic Circle",
     description:
