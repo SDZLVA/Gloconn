@@ -11,7 +11,7 @@ export { PHOTOS, type BlogPhoto } from "@/lib/blog/photos";
 
 const src = (id: string, w: number) => photoUrl(id, w);
 
-export function Photo({ photo, priority = false, credit = true }: { photo: BlogPhoto; priority?: boolean; credit?: boolean }) {
+export function Photo({ photo, priority = false, credit = true, label = "Photo" }: { photo: BlogPhoto; priority?: boolean; credit?: boolean; label?: string }) {
   return (
     <figure className="relative">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -28,7 +28,7 @@ export function Photo({ photo, priority = false, credit = true }: { photo: BlogP
       />
       {credit && (
         <figcaption className="absolute bottom-2 right-2 rounded-full bg-black/45 px-2.5 py-0.5 text-[11px] text-white">
-          Photo:{" "}
+          {label}:{" "}
           <a href={`${photo.page}?utm_source=glooconn&utm_medium=referral`} target="_blank" rel="noopener noreferrer nofollow" className="underline">
             {photo.by}
           </a>{" "}

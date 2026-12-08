@@ -39,6 +39,8 @@ export function faqJsonLd(items: readonly FaqItem[]): JsonLdObject {
 export function articleJsonLd(
   siteUrl: string,
   post: { slug: string; title: string; description: string; published: string; updated?: string; image?: string },
+  /** Milestone 95: Italian posts pass their own path and language. */
+  opts: { path?: string; lang?: string } = {},
 ): JsonLdObject {
   return {
     "@context": "https://schema.org",
@@ -47,7 +49,8 @@ export function articleJsonLd(
     description: post.description,
     datePublished: post.published,
     dateModified: post.updated ?? post.published,
-    mainEntityOfPage: abs(siteUrl, `/blog/${post.slug}`),
+    mainEntityOfPage: abs(siteUrl, opts.path ?? `/blog/${post.slug}`),
+    ...(opts.lang ? { inLanguage: opts.lang } : {}),
     ...(post.image ? { image: [post.image] } : {}),
     author: { "@type": "Organization", name: "Glooconn", url: abs(siteUrl, "/") },
     publisher: {
