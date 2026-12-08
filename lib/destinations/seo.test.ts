@@ -7,10 +7,12 @@ test("seoTitle: every destination gets a title that fits in a search result", ()
   for (const d of DESTINATIONS) {
     const t = seoTitle(d);
     assert.ok(t.length <= 49, `${d.slug}: ${t.length}`);
-    assert.ok(t.startsWith(d.name), d.slug);
+    assert.ok(t.includes(d.name), d.slug);
+    assert.ok(t.toLowerCase().includes("best time to visit") || t.endsWith("travel guide"), d.slug);
   }
-  assert.equal(seoTitle({ name: "Marrakech" }), "Marrakech travel guide: best time and flights");
-  assert.equal(seoTitle({ name: "Rome" }), "Rome travel guide: best time, sights, flights");
+  assert.equal(seoTitle({ name: "Marrakech" }), "Best time to visit Marrakech: guide and flights");
+  assert.equal(seoTitle({ name: "Zanzibar" }), "Best time to visit Zanzibar: guide and flights");
+  assert.equal(seoTitle({ name: "Antarctic Peninsula" }), "Antarctic Peninsula: best time to visit");
 });
 
 test("monthsPhrase: runs, pairs, single months and the December–January wrap", () => {
