@@ -4,6 +4,7 @@ import { CITY_GUIDES } from "@/lib/cityGuides/data";
 import { DESTINATIONS } from "@/lib/destinations/data";
 import { IT_DESTINATIONS, IT_HUB_MIN_PAGES, italianFor } from "@/lib/destinations/it/content";
 import { LISTED_ROUTES } from "@/lib/routes/catalog";
+import { IT_BLOG_HUB_MIN_POSTS, IT_BLOG_POSTS, findItPost } from "@/lib/blog/it/posts";
 import { BLOG_POSTS } from "@/lib/blog/posts";
 
 /** Public pages worth listing for search engines. */
@@ -58,7 +59,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Milestone 63: the blog.
   pages.push({ url: `${siteUrl}/blog`, lastModified, changeFrequency: "weekly", priority: 0.8 });
   for (const post of BLOG_POSTS) {
-    pages.push({ url: `${siteUrl}/blog/${post.slug}`, lastModified: new Date(`${post.updated ?? post.published}T00:00:00Z`), changeFrequency: "weekly", priority: 0.7 });
+    pages.push({
+      url: `${siteUrl}/blog/${post.slug}`,
+      lastModified: new Date(`${post.updated ?? post.published}T00:00:00Z`),
+      changeFrequency: "weekly",
+      priority: 0.7,
+      // Milestone 95: link the English and Italian versions of the same post.
+      ...(findItPost(post.slug) ? { alternates: { languages: { en: `${siteUrl}/blog/${post.slug}`, it: `${siteUrl}/it/blog/${post.slug}` } } } : {}),
+    });
+  }
+  // Milestone 95: Italian blog posts (the index is listed once there are enough posts).
+  if (IT_BLOG_POSTS.length >= IT_BLOG_HUB_MIN_POSTS) {
+    pages.push({ url: `${siteUrl}/it/blog`, lastModified, changeFrequency: "weekly", priority: 0.6 });
+  }
+  for (const it of IT_BLOG_POSTS) {
+    const en = BLOG_POSTS.find((p) => p.slug === it.slug);
+    if (!en) continue;
+    pages.push({
+      url: `${siteUrl}/it/blog/${it.slug}`,
+      lastModified: new Date(`${en.updated ?? en.published}T00:00:00Z`),
+      changeFrequency: "weekly",
+      priority: 0.6,
+      alternates: { languages: { en: `${siteUrl}/blog/${it.slug}`, it: `${siteUrl}/it/blog/${it.slug}` } },
+    });
   }
   return pages;
 }

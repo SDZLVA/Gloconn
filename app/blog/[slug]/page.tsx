@@ -5,6 +5,7 @@ import { POSTS } from "@/components/blog/registry";
 import { PostLinks } from "@/components/blog/PostLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PHOTOS, photoUrl } from "@/lib/blog/photos";
+import { findItPost } from "@/lib/blog/it/posts";
 import { BLOG_POSTS, findPost, postDate } from "@/lib/blog/posts";
 import { getAppConfig } from "@/lib/config";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
@@ -28,7 +29,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical: `/blog/${post.slug}` },
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+      // Milestone 95: link the English and Italian versions of the same post.
+      ...(findItPost(post.slug) ? { languages: { en: `/blog/${post.slug}`, it: `/it/blog/${post.slug}`, "x-default": `/blog/${post.slug}` } } : {}),
+    },
     openGraph: {
       type: "article",
       title: post.title,
@@ -77,6 +82,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <p className="mt-3 text-sm text-slate-500">
           By the Glooconn team · {postDate(post.updated ?? post.published)} · {post.readMinutes} min read
         </p>
+        {findItPost(post.slug) && (
+          <p className="mt-2 text-sm">
+            <Link href={`/it/blog/${post.slug}`} hrefLang="it" className="font-semibold text-brand-700 hover:text-brand-900">
+              Leggi questo articolo in italiano →
+            </Link>
+          </p>
+        )}
       </header>
       <div className="mt-8">
         <Body today={today} />
