@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "tomorrowland-thailand-pattaya-december-2026",
+    title: "Tomorrowland Thailand 2026: Wisdom Valley, Pattaya, and how to get there from Bangkok airport",
+    description:
+      "Tomorrowland Thailand, 11-13 Dec 2026 at Wisdom Valley near Pattaya. Plan it: Bangkok airport to Pattaya by bus, taxi or van, where to stay and what to know.",
+    published: "2026-12-08",
+    readMinutes: 6,
+    tags: ["Festival", "Tomorrowland", "Pattaya", "Thailand"],
+    photo: "tmlSanctuary",
+  },
+  {
     slug: "rovaniemi-santa-claus-village-2026",
     title: "Rovaniemi Santa Claus Village 2026/27: dates, flights and how to reach the Arctic Circle",
     description:
