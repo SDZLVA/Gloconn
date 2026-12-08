@@ -9,6 +9,7 @@ import { DolomitesSkiSeason2026 } from "@/components/blog/posts/DolomitesSkiSeas
 import { AmsterdamLightFestival2026 } from "@/components/blog/posts/AmsterdamLightFestival2026";
 import { BrusselsWinterWonders2026 } from "@/components/blog/posts/BrusselsWinterWonders2026";
 import { NurembergChristkindlesmarkt2026 } from "@/components/blog/posts/NurembergChristkindlesmarkt2026";
+import { JamaicaWinterSun2026 } from "@/components/blog/posts/JamaicaWinterSun2026";
 import { CheapWeekendTripsFromMilanWinter } from "@/components/blog/posts/CheapWeekendTripsFromMilanWinter";
 import { PragueChristmasMarkets2026 } from "@/components/blog/posts/PragueChristmasMarkets2026";
 import { ViennaChristmasMarkets2026 } from "@/components/blog/posts/ViennaChristmasMarkets2026";
@@ -20,6 +21,10 @@ export const POSTS: Record<
   string,
   { Body: (props: { today: string }) => React.ReactNode; Hero?: (props: { priority?: boolean; credit?: boolean }) => React.ReactNode }
 > = {
+  "jamaica-winter-sun-december-2026": {
+    Body: JamaicaWinterSun2026,
+    Hero: (props) => <Photo photo={PHOTOS.jamaicaAerial} {...props} />,
+  },
   "rovaniemi-santa-claus-village-2026": {
     Body: RovaniemiSantaClausVillage2026,
     Hero: (props) => <Photo photo={PHOTOS.rovaniemiCabinLights} {...props} />,

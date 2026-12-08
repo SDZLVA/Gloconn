@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "jamaica-winter-sun-december-2026",
+    title: "Jamaica winter sun: December weather, airport transfers to Negril and Ocho Rios",
+    description:
+      "Jamaica in December: about 29 °C days, a 28 °C sea and peak-season prices. How to reach Negril and Ocho Rios from Montego Bay airport by taxi or bus.",
+    published: "2026-12-05",
+    readMinutes: 6,
+    tags: ["Winter sun", "Jamaica", "Caribbean", "Beach"],
+    photo: "jamaicaAerial",
+  },
+  {
     slug: "rovaniemi-santa-claus-village-2026",
     title: "Rovaniemi Santa Claus Village 2026/27: dates, flights and how to reach the Arctic Circle",
     description:
