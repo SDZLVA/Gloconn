@@ -225,7 +225,7 @@ export function MarrakechAgadirWinterSun2026It({ today }: { today: string }) {
 
       <section id="getting-around" aria-labelledby="around-title" className="scroll-mt-24 space-y-4">
         <h2 id="around-title" className="text-2xl font-extrabold text-slate-900">
-          Come muoversi a Marrakech: dall'aeroporto alla medina
+          Come muoversi a Marrakech: dall&apos;aeroporto alla medina
         </h2>
         <p className="text-sm text-slate-600">{"L'aeroporto di Marrakech Menara è a soli 6 km circa da Jemaa el-Fna, quindi il tragitto è breve. Ecco come raggiungere la medina e Agadir. I prezzi sono in dirham marocchini (MAD) e possono cambiare, quindi confermali prima di partire."}</p>
         <ul className="grid gap-3 sm:grid-cols-2">
@@ -289,7 +289,7 @@ export function MarrakechAgadirWinterSun2026It({ today }: { today: string }) {
       </section>
 
       <section className="rounded-3xl bg-brand-900 p-6 text-white sm:p-8">
-        <h2 className="text-2xl font-extrabold">Volo + hotel in un'unica ricerca</h2>
+        <h2 className="text-2xl font-extrabold">Volo + hotel in un&apos;unica ricerca</h2>
         <p className="mt-2 text-brand-100">{"Glooconn mostra pacchetti volo + hotel per Marrakech nel tuo budget. Nella pagina successiva puoi cambiare la città di partenza. Prenoti ogni parte direttamente con i nostri partner."}</p>
         <Link href={packagesUrl} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-white px-5 text-sm font-bold text-brand-900 hover:bg-brand-50">
           {when ? `Pianifica il ${when}` : "Pianifica il tuo viaggio"}
