@@ -34,6 +34,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["Winter sun", "Marrakech", "Agadir", "Morocco"],
     photo: "marrakechMarket",
+  },
+  {
     slug: "new-york-rockefeller-tree-2026",
     title: "New York Rockefeller Christmas Tree 2026: lighting on 2 Dec, flights and how to reach the tree",
     description:
@@ -42,6 +44,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["New York", "USA", "Christmas", "City break", "Winter"],
     photo: "newYorkTreeNight",
+  },
+  {
     slug: "madeira-new-years-eve-fireworks-funchal-2026",
     title: "Madeira New Year's Eve 2026: Funchal fireworks, Christmas lights and airport transfers",
     description:
@@ -50,6 +54,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["New Year", "Madeira", "Funchal", "Portugal"],
     photo: "madeiraCity",
+  },
+  {
     slug: "quebec-city-german-christmas-market-2026",
     title: "Quebec City German Christmas Market 2026: dates, sites and how to get there",
     description:
@@ -58,6 +64,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["Christmas markets", "Quebec City", "Canada", "City break"],
     photo: "quebecCastle",
+  },
+  {
     slug: "jamaica-winter-sun-december-2026",
     title: "Jamaica winter sun: December weather, airport transfers to Negril and Ocho Rios",
     description:
@@ -66,6 +74,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["Winter sun", "Jamaica", "Caribbean", "Beach"],
     photo: "jamaicaAerial",
+  },
+  {
     slug: "cape-town-summer-december-2026",
     title: "Cape Town in December: summer weather, events and how to reach the city from the airport",
     description:
@@ -74,6 +84,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["Summer sun", "Cape Town", "South Africa", "City break"],
     photo: "capeTownMountain",
+  },
+  {
     slug: "japan-winter-lights-tokyo-sapporo-2026",
     title: "Japan winter lights 2026: Tokyo and Sapporo illuminations, and how to get there",
     description:
@@ -82,6 +94,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 7,
     tags: ["Winter lights", "Tokyo", "Sapporo", "Japan"],
     photo: "japanLights",
+  },
+  {
     slug: "tomorrowland-thailand-pattaya-december-2026",
     title: "Tomorrowland Thailand 2026: Wisdom Valley, Pattaya, and how to get there from Bangkok airport",
     description:

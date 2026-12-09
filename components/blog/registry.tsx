@@ -31,24 +31,31 @@ export const POSTS: Record<
   "marrakech-agadir-winter-sun-december-2026": {
     Body: MarrakechAgadirWinterSun2026,
     Hero: (props) => <Photo photo={PHOTOS.marrakechMarket} {...props} />,
+  },
   "new-york-rockefeller-tree-2026": {
     Body: NewYorkRockefellerTree2026,
     Hero: (props) => <Photo photo={PHOTOS.newYorkTreeNight} {...props} />,
+  },
   "madeira-new-years-eve-fireworks-funchal-2026": {
     Body: MadeiraNewYearsEve2026,
     Hero: (props) => <Photo photo={PHOTOS.madeiraCity} {...props} />,
+  },
   "quebec-city-german-christmas-market-2026": {
     Body: QuebecCityGermanChristmasMarket2026,
     Hero: (props) => <Photo photo={PHOTOS.quebecCastle} {...props} />,
+  },
   "jamaica-winter-sun-december-2026": {
     Body: JamaicaWinterSun2026,
     Hero: (props) => <Photo photo={PHOTOS.jamaicaAerial} {...props} />,
+  },
   "cape-town-summer-december-2026": {
     Body: CapeTownSummer2026,
     Hero: (props) => <Photo photo={PHOTOS.capeTownMountain} {...props} />,
+  },
   "japan-winter-lights-tokyo-sapporo-2026": {
     Body: JapanWinterLights2026,
     Hero: (props) => <Photo photo={PHOTOS.japanLights} {...props} />,
+  },
   "tomorrowland-thailand-pattaya-december-2026": {
     Body: TomorrowlandThailand2026,
     Hero: (props) => <Photo photo={PHOTOS.tmlSanctuary} {...props} />,
