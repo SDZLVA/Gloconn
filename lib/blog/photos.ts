@@ -99,6 +99,10 @@ export const PHOTOS = {
   madeiraCity: { id: "photo-1672446063068-680ca91d7082", alt: "View of Funchal and its hillside buildings from the sea", by: "Rumman Amin", page: `${U}tcJQgv4h-00` },
   madeiraBay: { id: "photo-1674333362725-84e9996aa6fb", alt: "Scenic view of a city and a bay in Madeira", by: "Sofia Vila Flor", page: `${U}I3GXE-zNcBA` },
   madeiraPalms: { id: "photo-1709878483656-2258406ba9ae", alt: "City view with palm trees in the foreground in Madeira", by: "darolti dan", page: `${U}T1oXmdfWsPc` },
+  // Blog buffer post quebec-city-german-christmas-market-2026 (checked 2026-11-21: Free to use under the Unsplash License).
+  quebecCastle: { id: "photo-1576771304215-6d4d30f7bb63", alt: "Large castle-style hotel and old buildings in Old Quebec in winter", by: "Timothée Geenens", page: `${U}p5XgTYTFEaU` },
+  quebecSnowStreet: { id: "photo-1764911866779-eb31067c0e5f", alt: "People walking along a snowy street in a historic town centre", by: "Deep Doshi", page: `${U}PXAIdRZ4MWY` },
+  quebecCobbles: { id: "photo-1695592616856-86cdc32e12d1", alt: "Cobblestone street lined with old stone buildings in Old Quebec", by: "Nicholas Laurenzio", page: `${U}ayT22Q870aw` },
 } satisfies Record<string, BlogPhoto>;
 
 export type PhotoKey = keyof typeof PHOTOS;
