@@ -42,6 +42,14 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["New York", "USA", "Christmas", "City break", "Winter"],
     photo: "newYorkTreeNight",
+    slug: "madeira-new-years-eve-fireworks-funchal-2026",
+    title: "Madeira New Year's Eve 2026: Funchal fireworks, Christmas lights and airport transfers",
+    description:
+      "Madeira's Funchal fireworks at midnight on 31 Dec, plus Christmas lights from 1 Dec. How to plan: airport to Funchal by Aerobus or taxi, and where to stay.",
+    published: "2026-12-02",
+    readMinutes: 6,
+    tags: ["New Year", "Madeira", "Funchal", "Portugal"],
+    photo: "madeiraCity",
   },
   {
     slug: "rovaniemi-santa-claus-village-2026",
