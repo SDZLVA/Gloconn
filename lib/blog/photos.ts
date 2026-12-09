@@ -115,6 +115,10 @@ export const PHOTOS = {
   japanLights: { id: "photo-1626846136629-aa437fcb29a8", alt: "City at night with many bright lights", by: "Junhyeong Song", page: `${U}ICHnvQou3-k` },
   japanStreet: { id: "photo-1592117468978-de809808caa6", alt: "Cars on a road next to high-rise buildings at night", by: "note thanun", page: `${U}dOFpWEml0nw` },
   japanTree: { id: "photo-1544957016-d723a9a210f4", alt: "Tree decorated with blue string lights seen from below", by: "Nagatoshi Shimamura", page: `${U}eOrvuRICrPQ` },
+  // Blog buffer post tomorrowland-thailand-pattaya-december-2026 (checked 2026-11-21: Free to use under the Unsplash License).
+  tmlSanctuary: { id: "photo-1586432994534-2bbb0bb559c3", alt: "The Sanctuary of Truth temple in Pattaya under a blue sky", by: "Udayaditya Barua", page: `${U}lx4m-069aQ4` },
+  tmlBay: { id: "photo-1686498866025-ee2cb44eb53d", alt: "Boats on the water in the Pattaya city view", by: "phatthanan tuppocha", page: `${U}QwrVLl4b8EI` },
+  tmlSkyline: { id: "photo-1644902617098-45abe72a7445", alt: "A tall building in Pattaya against the sky", by: "Norbert Braun", page: `${U}1SbXBEpGRpU` },
 } satisfies Record<string, BlogPhoto>;
 
 export type PhotoKey = keyof typeof PHOTOS;

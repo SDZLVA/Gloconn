@@ -16,6 +16,7 @@ import { QuebecCityGermanChristmasMarket2026 } from "@/components/blog/posts/Que
 import { JamaicaWinterSun2026 } from "@/components/blog/posts/JamaicaWinterSun2026";
 import { CapeTownSummer2026 } from "@/components/blog/posts/CapeTownSummer2026";
 import { JapanWinterLights2026 } from "@/components/blog/posts/JapanWinterLights2026";
+import { TomorrowlandThailand2026 } from "@/components/blog/posts/TomorrowlandThailand2026";
 import { CheapWeekendTripsFromMilanWinter } from "@/components/blog/posts/CheapWeekendTripsFromMilanWinter";
 import { PragueChristmasMarkets2026 } from "@/components/blog/posts/PragueChristmasMarkets2026";
 import { ViennaChristmasMarkets2026 } from "@/components/blog/posts/ViennaChristmasMarkets2026";
@@ -48,6 +49,9 @@ export const POSTS: Record<
   "japan-winter-lights-tokyo-sapporo-2026": {
     Body: JapanWinterLights2026,
     Hero: (props) => <Photo photo={PHOTOS.japanLights} {...props} />,
+  "tomorrowland-thailand-pattaya-december-2026": {
+    Body: TomorrowlandThailand2026,
+    Hero: (props) => <Photo photo={PHOTOS.tmlSanctuary} {...props} />,
   },
   "rovaniemi-santa-claus-village-2026": {
     Body: RovaniemiSantaClausVillage2026,
