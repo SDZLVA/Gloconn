@@ -103,6 +103,10 @@ export const PHOTOS = {
   quebecCastle: { id: "photo-1576771304215-6d4d30f7bb63", alt: "Large castle-style hotel and old buildings in Old Quebec in winter", by: "Timothée Geenens", page: `${U}p5XgTYTFEaU` },
   quebecSnowStreet: { id: "photo-1764911866779-eb31067c0e5f", alt: "People walking along a snowy street in a historic town centre", by: "Deep Doshi", page: `${U}PXAIdRZ4MWY` },
   quebecCobbles: { id: "photo-1695592616856-86cdc32e12d1", alt: "Cobblestone street lined with old stone buildings in Old Quebec", by: "Nicholas Laurenzio", page: `${U}ayT22Q870aw` },
+  // Blog buffer post jamaica-winter-sun-december-2026 (checked 2026-11-21: Free to use under the Unsplash License).
+  jamaicaAerial: { id: "photo-1612292063926-891ab31ebc85", alt: "Aerial view of a sandy beach and turquoise sea in Jamaica", by: "Hazal Ozturk", page: `${U}6hv7747uiro` },
+  jamaicaBeach: { id: "photo-1530225029356-e301a685e6b1", alt: "Beach with palm trees and warm sea in the daytime", by: "Lakeisha Bennett", page: `${U}WAP2_qkTe18` },
+  jamaicaBoat: { id: "photo-1634439695738-2e711fcbb011", alt: "Small boat floating on a blue Caribbean sea", by: "Intyaud Banton", page: `${U}Z1YbmTWkcYY` },
 } satisfies Record<string, BlogPhoto>;
 
 export type PhotoKey = keyof typeof PHOTOS;

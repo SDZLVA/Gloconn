@@ -13,6 +13,7 @@ import { NurembergChristkindlesmarkt2026 } from "@/components/blog/posts/Nurembe
 import { MarrakechAgadirWinterSun2026 } from "@/components/blog/posts/MarrakechAgadirWinterSun2026";
 import { MadeiraNewYearsEve2026 } from "@/components/blog/posts/MadeiraNewYearsEve2026";
 import { QuebecCityGermanChristmasMarket2026 } from "@/components/blog/posts/QuebecCityGermanChristmasMarket2026";
+import { JamaicaWinterSun2026 } from "@/components/blog/posts/JamaicaWinterSun2026";
 import { CheapWeekendTripsFromMilanWinter } from "@/components/blog/posts/CheapWeekendTripsFromMilanWinter";
 import { PragueChristmasMarkets2026 } from "@/components/blog/posts/PragueChristmasMarkets2026";
 import { ViennaChristmasMarkets2026 } from "@/components/blog/posts/ViennaChristmasMarkets2026";
@@ -36,6 +37,9 @@ export const POSTS: Record<
   "quebec-city-german-christmas-market-2026": {
     Body: QuebecCityGermanChristmasMarket2026,
     Hero: (props) => <Photo photo={PHOTOS.quebecCastle} {...props} />,
+  "jamaica-winter-sun-december-2026": {
+    Body: JamaicaWinterSun2026,
+    Hero: (props) => <Photo photo={PHOTOS.jamaicaAerial} {...props} />,
   },
   "rovaniemi-santa-claus-village-2026": {
     Body: RovaniemiSantaClausVillage2026,
