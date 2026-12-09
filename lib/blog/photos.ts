@@ -107,6 +107,10 @@ export const PHOTOS = {
   jamaicaAerial: { id: "photo-1612292063926-891ab31ebc85", alt: "Aerial view of a sandy beach and turquoise sea in Jamaica", by: "Hazal Ozturk", page: `${U}6hv7747uiro` },
   jamaicaBeach: { id: "photo-1530225029356-e301a685e6b1", alt: "Beach with palm trees and warm sea in the daytime", by: "Lakeisha Bennett", page: `${U}WAP2_qkTe18` },
   jamaicaBoat: { id: "photo-1634439695738-2e711fcbb011", alt: "Small boat floating on a blue Caribbean sea", by: "Intyaud Banton", page: `${U}Z1YbmTWkcYY` },
+  // Blog buffer post cape-town-summer-december-2026 (checked 2026-11-21: Free to use under the Unsplash License).
+  capeTownMountain: { id: "photo-1626894169601-482d26b23f35", alt: "Buildings at the foot of a brown mountain beside the sea near Cape Town", by: "Peter Burdon", page: `${U}F1po0flco3k` },
+  capeTownCoast: { id: "photo-1588455471455-4b28e9ab3cd5", alt: "Brown mountain rising beside a body of water in the daytime", by: "Jaman Asad", page: `${U}FQ03xcur9As` },
+  capeTownPeak: { id: "photo-1591296795955-92a580509b82", alt: "Green and brown mountain under a blue sky", by: "Thomas Bennie", page: `${U}35ogzBzpVBc` },
 } satisfies Record<string, BlogPhoto>;
 
 export type PhotoKey = keyof typeof PHOTOS;

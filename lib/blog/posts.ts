@@ -66,6 +66,14 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["Winter sun", "Jamaica", "Caribbean", "Beach"],
     photo: "jamaicaAerial",
+    slug: "cape-town-summer-december-2026",
+    title: "Cape Town in December: summer weather, events and how to reach the city from the airport",
+    description:
+      "Cape Town in December: about 24 °C, 11 hours of sun and long evenings. Summer concerts, events, and how to reach the city from the airport by bus, taxi or app.",
+    published: "2026-12-06",
+    readMinutes: 6,
+    tags: ["Summer sun", "Cape Town", "South Africa", "City break"],
+    photo: "capeTownMountain",
   },
   {
     slug: "rovaniemi-santa-claus-village-2026",
