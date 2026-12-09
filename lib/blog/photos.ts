@@ -92,6 +92,9 @@ export const PHOTOS = {
   marrakechMarket: { id: "photo-1772580310425-63f2290c2ba7", alt: "Busy market with shoppers and goods on display in a Moroccan city", by: "Youssef Taghlaoui", page: `${U}SHUNl49hr9I` },
   marrakechCarving: { id: "photo-1763998861274-50ad8e2a182c", alt: "Ornate carved architectural detail in Moroccan style", by: "Nimisha Mekala", page: `${U}8P_HuM59vG8` },
   marrakechBuilding: { id: "photo-1548018560-4cb48a8837c1", alt: "Old stone building in Marrakech in the daytime", by: "Don Fontijn", page: `${U}BeMc6A68Mpg` },
+  // Blog post new-york-rockefeller-tree-2026 (checked 2026-12-01: Free to use under the Unsplash License; both pages tagged New York).
+  newYorkTreeNight: { id: "photo-1733436146750-9469f6f416d8", alt: "A brightly lit Christmas tree at night in New York", by: "Benjamin Ashton", page: `${U}xlmgWRmL05g` },
+  newYorkRockefellerSkating: { id: "photo-1705775387642-40a679112a53", alt: "Ice skating and a large Christmas tree at Rockefeller Center in New York", by: "Sadie Coulter", page: `${U}rnI6488pEDg` },
 } satisfies Record<string, BlogPhoto>;
 
 export type PhotoKey = keyof typeof PHOTOS;

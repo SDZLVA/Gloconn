@@ -1,4 +1,5 @@
 import { PHOTOS, Photo } from "@/components/blog/Photo";
+import { NewYorkRockefellerTree2026 } from "@/components/blog/posts/NewYorkRockefellerTree2026";
 import { RovaniemiSantaClausVillage2026 } from "@/components/blog/posts/RovaniemiSantaClausVillage2026";
 import { DubaiShoppingFestival2026 } from "@/components/blog/posts/DubaiShoppingFestival2026";
 import { EdinburghChristmasHogmanay2026 } from "@/components/blog/posts/EdinburghChristmasHogmanay2026";
@@ -24,6 +25,9 @@ export const POSTS: Record<
   "marrakech-agadir-winter-sun-december-2026": {
     Body: MarrakechAgadirWinterSun2026,
     Hero: (props) => <Photo photo={PHOTOS.marrakechMarket} {...props} />,
+  "new-york-rockefeller-tree-2026": {
+    Body: NewYorkRockefellerTree2026,
+    Hero: (props) => <Photo photo={PHOTOS.newYorkTreeNight} {...props} />,
   },
   "rovaniemi-santa-claus-village-2026": {
     Body: RovaniemiSantaClausVillage2026,
