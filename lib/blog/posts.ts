@@ -36,6 +36,76 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     photo: "marrakechMarket",
   },
   {
+    slug: "new-york-rockefeller-tree-2026",
+    title: "New York Rockefeller Christmas Tree 2026: lighting on 2 Dec, flights and how to reach the tree",
+    description:
+      "Rockefeller tree lit Wed 2 Dec, then nightly to 9 Jan. Flights from five cities, plus how to reach it from JFK, Newark, the subway or by car.",
+    published: "2026-12-01",
+    readMinutes: 6,
+    tags: ["New York", "USA", "Christmas", "City break", "Winter"],
+    photo: "newYorkTreeNight",
+  },
+  {
+    slug: "madeira-new-years-eve-fireworks-funchal-2026",
+    title: "Madeira New Year's Eve 2026: Funchal fireworks, Christmas lights and airport transfers",
+    description:
+      "Madeira's Funchal fireworks at midnight on 31 Dec, plus Christmas lights from 1 Dec. How to plan: airport to Funchal by Aerobus or taxi, and where to stay.",
+    published: "2026-12-02",
+    readMinutes: 6,
+    tags: ["New Year", "Madeira", "Funchal", "Portugal"],
+    photo: "madeiraCity",
+  },
+  {
+    slug: "quebec-city-german-christmas-market-2026",
+    title: "Quebec City German Christmas Market 2026: dates, sites and how to get there",
+    description:
+      "Quebec City's German Christmas Market runs 19 Nov to 23 Dec 2026 in Old Quebec. Dates, sites, and how to reach it from the airport, by train or by car.",
+    published: "2026-12-03",
+    readMinutes: 6,
+    tags: ["Christmas markets", "Quebec City", "Canada", "City break"],
+    photo: "quebecCastle",
+  },
+  {
+    slug: "jamaica-winter-sun-december-2026",
+    title: "Jamaica winter sun: December weather, airport transfers to Negril and Ocho Rios",
+    description:
+      "Jamaica in December: about 29 °C days, a 28 °C sea and peak-season prices. How to reach Negril and Ocho Rios from Montego Bay airport by taxi or bus.",
+    published: "2026-12-05",
+    readMinutes: 6,
+    tags: ["Winter sun", "Jamaica", "Caribbean", "Beach"],
+    photo: "jamaicaAerial",
+  },
+  {
+    slug: "cape-town-summer-december-2026",
+    title: "Cape Town in December: summer weather, events and how to reach the city from the airport",
+    description:
+      "Cape Town in December: about 24 °C, 11 hours of sun and long evenings. Summer concerts, events, and how to reach the city from the airport by bus, taxi or app.",
+    published: "2026-12-06",
+    readMinutes: 6,
+    tags: ["Summer sun", "Cape Town", "South Africa", "City break"],
+    photo: "capeTownMountain",
+  },
+  {
+    slug: "japan-winter-lights-tokyo-sapporo-2026",
+    title: "Japan winter lights 2026: Tokyo and Sapporo illuminations, and how to get there",
+    description:
+      "Tokyo and Sapporo light up for winter: dates for the main illuminations and the Sapporo Snow Festival, plus airport transfers and a Hakone day trip.",
+    published: "2026-12-07",
+    readMinutes: 7,
+    tags: ["Winter lights", "Tokyo", "Sapporo", "Japan"],
+    photo: "japanLights",
+  },
+  {
+    slug: "tomorrowland-thailand-pattaya-december-2026",
+    title: "Tomorrowland Thailand 2026: Wisdom Valley, Pattaya, and how to get there from Bangkok airport",
+    description:
+      "Tomorrowland Thailand, 11-13 Dec 2026 at Wisdom Valley near Pattaya. Plan it: Bangkok airport to Pattaya by bus, taxi or van, where to stay and what to know.",
+    published: "2026-12-08",
+    readMinutes: 6,
+    tags: ["Festival", "Tomorrowland", "Pattaya", "Thailand"],
+    photo: "tmlSanctuary",
+  },
+  {
     slug: "rovaniemi-santa-claus-village-2026",
     title: "Rovaniemi Santa Claus Village 2026/27: dates, flights and how to reach the Arctic Circle",
     description:

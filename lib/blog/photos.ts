@@ -92,6 +92,33 @@ export const PHOTOS = {
   marrakechMarket: { id: "photo-1772580310425-63f2290c2ba7", alt: "Busy market with shoppers and goods on display in a Moroccan city", by: "Youssef Taghlaoui", page: `${U}SHUNl49hr9I` },
   marrakechCarving: { id: "photo-1763998861274-50ad8e2a182c", alt: "Ornate carved architectural detail in Moroccan style", by: "Nimisha Mekala", page: `${U}8P_HuM59vG8` },
   marrakechBuilding: { id: "photo-1548018560-4cb48a8837c1", alt: "Old stone building in Marrakech in the daytime", by: "Don Fontijn", page: `${U}BeMc6A68Mpg` },
+  // Blog post new-york-rockefeller-tree-2026 (checked 2026-12-01: Free to use under the Unsplash License; both pages tagged New York).
+  newYorkTreeNight: { id: "photo-1733436146750-9469f6f416d8", alt: "A brightly lit Christmas tree at night in New York", by: "Benjamin Ashton", page: `${U}xlmgWRmL05g` },
+  newYorkRockefellerSkating: { id: "photo-1705775387642-40a679112a53", alt: "Ice skating and a large Christmas tree at Rockefeller Center in New York", by: "Sadie Coulter", page: `${U}rnI6488pEDg` },
+  // Blog buffer post madeira-new-years-eve-fireworks-funchal-2026 (checked 2026-11-21: Free to use under the Unsplash License).
+  madeiraCity: { id: "photo-1672446063068-680ca91d7082", alt: "View of Funchal and its hillside buildings from the sea", by: "Rumman Amin", page: `${U}tcJQgv4h-00` },
+  madeiraBay: { id: "photo-1674333362725-84e9996aa6fb", alt: "Scenic view of a city and a bay in Madeira", by: "Sofia Vila Flor", page: `${U}I3GXE-zNcBA` },
+  madeiraPalms: { id: "photo-1709878483656-2258406ba9ae", alt: "City view with palm trees in the foreground in Madeira", by: "darolti dan", page: `${U}T1oXmdfWsPc` },
+  // Blog buffer post quebec-city-german-christmas-market-2026 (checked 2026-11-21: Free to use under the Unsplash License).
+  quebecCastle: { id: "photo-1576771304215-6d4d30f7bb63", alt: "Large castle-style hotel and old buildings in Old Quebec in winter", by: "Timothée Geenens", page: `${U}p5XgTYTFEaU` },
+  quebecSnowStreet: { id: "photo-1764911866779-eb31067c0e5f", alt: "People walking along a snowy street in a historic town centre", by: "Deep Doshi", page: `${U}PXAIdRZ4MWY` },
+  quebecCobbles: { id: "photo-1695592616856-86cdc32e12d1", alt: "Cobblestone street lined with old stone buildings in Old Quebec", by: "Nicholas Laurenzio", page: `${U}ayT22Q870aw` },
+  // Blog buffer post jamaica-winter-sun-december-2026 (checked 2026-11-21: Free to use under the Unsplash License).
+  jamaicaAerial: { id: "photo-1612292063926-891ab31ebc85", alt: "Aerial view of a sandy beach and turquoise sea in Jamaica", by: "Hazal Ozturk", page: `${U}6hv7747uiro` },
+  jamaicaBeach: { id: "photo-1530225029356-e301a685e6b1", alt: "Beach with palm trees and warm sea in the daytime", by: "Lakeisha Bennett", page: `${U}WAP2_qkTe18` },
+  jamaicaBoat: { id: "photo-1634439695738-2e711fcbb011", alt: "Small boat floating on a blue Caribbean sea", by: "Intyaud Banton", page: `${U}Z1YbmTWkcYY` },
+  // Blog buffer post cape-town-summer-december-2026 (checked 2026-11-21: Free to use under the Unsplash License).
+  capeTownMountain: { id: "photo-1626894169601-482d26b23f35", alt: "Buildings at the foot of a brown mountain beside the sea near Cape Town", by: "Peter Burdon", page: `${U}F1po0flco3k` },
+  capeTownCoast: { id: "photo-1588455471455-4b28e9ab3cd5", alt: "Brown mountain rising beside a body of water in the daytime", by: "Jaman Asad", page: `${U}FQ03xcur9As` },
+  capeTownPeak: { id: "photo-1591296795955-92a580509b82", alt: "Green and brown mountain under a blue sky", by: "Thomas Bennie", page: `${U}35ogzBzpVBc` },
+  // Blog buffer post japan-winter-lights-tokyo-sapporo-2026 (checked 2026-11-21: Free to use under the Unsplash License).
+  japanLights: { id: "photo-1626846136629-aa437fcb29a8", alt: "City at night with many bright lights", by: "Junhyeong Song", page: `${U}ICHnvQou3-k` },
+  japanStreet: { id: "photo-1592117468978-de809808caa6", alt: "Cars on a road next to high-rise buildings at night", by: "note thanun", page: `${U}dOFpWEml0nw` },
+  japanTree: { id: "photo-1544957016-d723a9a210f4", alt: "Tree decorated with blue string lights seen from below", by: "Nagatoshi Shimamura", page: `${U}eOrvuRICrPQ` },
+  // Blog buffer post tomorrowland-thailand-pattaya-december-2026 (checked 2026-11-21: Free to use under the Unsplash License).
+  tmlSanctuary: { id: "photo-1586432994534-2bbb0bb559c3", alt: "The Sanctuary of Truth temple in Pattaya under a blue sky", by: "Udayaditya Barua", page: `${U}lx4m-069aQ4` },
+  tmlBay: { id: "photo-1686498866025-ee2cb44eb53d", alt: "Boats on the water in the Pattaya city view", by: "phatthanan tuppocha", page: `${U}QwrVLl4b8EI` },
+  tmlSkyline: { id: "photo-1644902617098-45abe72a7445", alt: "A tall building in Pattaya against the sky", by: "Norbert Braun", page: `${U}1SbXBEpGRpU` },
 } satisfies Record<string, BlogPhoto>;
 
 export type PhotoKey = keyof typeof PHOTOS;
