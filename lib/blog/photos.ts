@@ -111,6 +111,10 @@ export const PHOTOS = {
   capeTownMountain: { id: "photo-1626894169601-482d26b23f35", alt: "Buildings at the foot of a brown mountain beside the sea near Cape Town", by: "Peter Burdon", page: `${U}F1po0flco3k` },
   capeTownCoast: { id: "photo-1588455471455-4b28e9ab3cd5", alt: "Brown mountain rising beside a body of water in the daytime", by: "Jaman Asad", page: `${U}FQ03xcur9As` },
   capeTownPeak: { id: "photo-1591296795955-92a580509b82", alt: "Green and brown mountain under a blue sky", by: "Thomas Bennie", page: `${U}35ogzBzpVBc` },
+  // Blog buffer post japan-winter-lights-tokyo-sapporo-2026 (checked 2026-11-21: Free to use under the Unsplash License).
+  japanLights: { id: "photo-1626846136629-aa437fcb29a8", alt: "City at night with many bright lights", by: "Junhyeong Song", page: `${U}ICHnvQou3-k` },
+  japanStreet: { id: "photo-1592117468978-de809808caa6", alt: "Cars on a road next to high-rise buildings at night", by: "note thanun", page: `${U}dOFpWEml0nw` },
+  japanTree: { id: "photo-1544957016-d723a9a210f4", alt: "Tree decorated with blue string lights seen from below", by: "Nagatoshi Shimamura", page: `${U}eOrvuRICrPQ` },
 } satisfies Record<string, BlogPhoto>;
 
 export type PhotoKey = keyof typeof PHOTOS;

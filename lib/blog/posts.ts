@@ -74,6 +74,14 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["Summer sun", "Cape Town", "South Africa", "City break"],
     photo: "capeTownMountain",
+    slug: "japan-winter-lights-tokyo-sapporo-2026",
+    title: "Japan winter lights 2026: Tokyo and Sapporo illuminations, and how to get there",
+    description:
+      "Tokyo and Sapporo light up for winter: dates for the main illuminations and the Sapporo Snow Festival, plus airport transfers and a Hakone day trip.",
+    published: "2026-12-07",
+    readMinutes: 7,
+    tags: ["Winter lights", "Tokyo", "Sapporo", "Japan"],
+    photo: "japanLights",
   },
   {
     slug: "rovaniemi-santa-claus-village-2026",
