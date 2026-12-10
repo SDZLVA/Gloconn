@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "stockholm-nobel-week-christmas-lucia-2026",
+    title: "Stockholm in December 2026: Nobel Week Lights, Old Town Christmas market and Lucia on 13 Dec",
+    description:
+      "Stockholm this week: Nobel Day on 10 Dec, 19 free light artworks to 13 Dec, the Old Town Christmas market and Lucia. How to get there and reach the Old Town.",
+    published: "2026-12-10",
+    readMinutes: 6,
+    tags: ["Christmas markets", "Stockholm", "Sweden", "Nobel Week", "Lucia"],
+    photo: "stockholmNight",
+  },
+  {
     slug: "marrakech-agadir-winter-sun-december-2026",
     title: "Marrakech and Agadir winter sun: December weather, airport transfers and where to stay",
     description:
