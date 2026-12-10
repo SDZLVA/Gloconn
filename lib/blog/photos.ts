@@ -27,6 +27,10 @@ const U = "https://unsplash.com/photos/";
 
 /** Photos used on the blog (all checked: "Free to use under the Unsplash License", 2026-11-18). */
 export const PHOTOS = {
+  // Blog post stockholm-nobel-week-christmas-lucia-2026 (checked 2026-12-10: Free to use under the Unsplash License; Stockholm / Gamla stan).
+  stockholmNight: { id: "photo-1630772006786-ea65e7c97a1f", alt: "Stockholm waterfront and city buildings at night", by: "Oscar Nord", page: `${U}VgU7z7SQhIs` },
+  stockholmOldTown: { id: "photo-1775503297743-79cbf6aca396", alt: "Colorful buildings along the waterfront in Stockholm's Old Town (Gamla stan)", by: "Mai Sakura", page: `${U}ovCfRHRg2IQ` },
+  stockholmWaterfront: { id: "photo-1630772063386-f363836989cc", alt: "Stockholm buildings beside the water in daytime", by: "Oscar Nord", page: `${U}7WlEdxOy-QA` },
   milan: { id: "photo-1610016302534-6f67f1c968d8", alt: "Milan Cathedral (Duomo di Milano) at sunset", by: "Ouael Ben Salah", page: `${U}0xe2FGo7Vc0` },
   budapest: { id: "photo-1698657792682-48f73d9d0b8c", alt: "The Hungarian Parliament in Budapest lit up at night on the Danube", by: "Leonhard Niederwimmer", page: `${U}KiUE0O5pVeI` },
   krakow: { id: "photo-1697821830112-665545013660", alt: "Kraków Main Market Square with the Cloth Hall", by: "Tomasz Anusiewicz", page: `${U}tT_lGiR7udY` },
