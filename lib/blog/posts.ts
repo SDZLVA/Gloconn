@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "maldives-winter-sun-2026",
+    title: "Maldives winter sun 2026/27: new Paris flights, entry rules and how to reach your island",
+    description:
+      "Dry season starts in December. New French bee and Air France flights from Paris, entry rules, and how to get from Malé airport to your resort.",
+    published: "2026-12-14",
+    readMinutes: 7,
+    tags: ["Maldives", "Winter sun", "Beach", "Sri Lanka", "Winter"],
+    photo: "maldivesLagoon",
+  },
+  {
     slug: "stockholm-nobel-week-christmas-lucia-2026",
     title: "Stockholm in December 2026: Nobel Week Lights, Old Town Christmas market and Lucia on 13 Dec",
     description:
