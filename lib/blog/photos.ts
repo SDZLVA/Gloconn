@@ -123,6 +123,10 @@ export const PHOTOS = {
   tmlSanctuary: { id: "photo-1586432994534-2bbb0bb559c3", alt: "The Sanctuary of Truth temple in Pattaya under a blue sky", by: "Udayaditya Barua", page: `${U}lx4m-069aQ4` },
   tmlBay: { id: "photo-1686498866025-ee2cb44eb53d", alt: "Boats on the water in the Pattaya city view", by: "phatthanan tuppocha", page: `${U}QwrVLl4b8EI` },
   tmlSkyline: { id: "photo-1644902617098-45abe72a7445", alt: "A tall building in Pattaya against the sky", by: "Norbert Braun", page: `${U}1SbXBEpGRpU` },
+  // Blog post maldives-winter-sun-2026 (checked 2026-12-14: Free to use under the Unsplash License; pages say Maldives).
+  maldivesLagoon: { id: "photo-1609601540898-52ca92508901", alt: "A wooden boardwalk connecting overwater bungalows above a turquoise lagoon in the Maldives", by: "Shai Pal", page: `${U}2z41T7DXDkU` },
+  maldivesWHotel: { id: "photo-1601999705946-fbf42c3c6c66", alt: "An overwater villa at a luxury resort in the Maldives", by: "Upgraded Points", page: `${U}AjBzl6gdCL0` },
+  maldivesVillas: { id: "photo-1758717152007-6a2eb7299409", alt: "Overwater villas over clear turquoise water on an island in the Maldives", by: "Haris khan", page: `${U}foa0rYFpw9k` },
 } satisfies Record<string, BlogPhoto>;
 
 export type PhotoKey = keyof typeof PHOTOS;
