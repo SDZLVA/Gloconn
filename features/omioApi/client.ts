@@ -20,8 +20,8 @@ import { rapidApiKey } from "@/features/liveHotels/bookingcom/client";
 import { claimCall, readCache, storeConfigured, writeCache } from "@/features/flightsFallback/store";
 
 const HOST = "omio2.p.rapidapi.com";
-const PLACES_PATH = "/locations/search";
-const JOURNEYS_PATH = "/journeys/search";
+const PLACES_PATH = "/api/omio/v1/locations/search";
+const JOURNEYS_PATH = "/api/omio/v1/journeys/search";
 const TIMEOUT_MS = 20_000;
 const PLACE_TTL_MS = 30 * 24 * 60 * 60_000;
 const SEARCH_TTL_MS = 6 * 60 * 60_000;
