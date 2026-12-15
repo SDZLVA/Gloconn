@@ -55,6 +55,8 @@ export function TransportResultsPage({ search, initialForm, originCode, destinat
 
   // Milestone 55b: 12Go first; Omio stays below as the alternative (or first when 12Go has nothing).
   const [hasTwelveGo, setHasTwelveGo] = useState(false);
+  // Omio live prices lead; 12Go only shows when Omio has nothing for this trip.
+  const [omio, setOmio] = useState<"loading" | "found" | "none">("loading");
   const [flight, setFlight] = useState<{ status: "loading" | "done"; cheapest: Flight | null }>({ status: "loading", cheapest: null });
   const flightQuery = useMemo(() => {
     if (!originCode || !destinationCode || !departureDate) return null;
@@ -116,82 +118,111 @@ export function TransportResultsPage({ search, initialForm, originCode, destinat
         </p>
       ) : (
         <>
-          <TwelveGoOptions from={from} to={to} date={departureDate} returnDate={returnDate} currency={currency} maxPrice={maxPrice} onLoaded={setHasTwelveGo} />
-          <OmioLiveOptions from={from} to={to} date={departureDate} returnDate={returnDate} currency={currency} adults={Math.max(1, search.travelers?.adults ?? 1)} maxPrice={maxPrice} />
-          <div className={hasTwelveGo ? "border-t border-slate-200 pt-6" : ""}>
-            <h2 className="text-lg font-bold text-slate-900">{hasTwelveGo ? "Prefer Omio?" : `Ways to travel from ${from.split(",")[0]} to ${to.split(",")[0]}`}</h2>
-            <p className="text-sm text-slate-600">
-              {hasTwelveGo
-                ? "Compare the same trip on Omio — live times and prices, and you book there."
-                : "Pick one to see live times and prices on Omio, where you book."}
-            </p>
-          </div>
-          <ul className="grid gap-4 md:grid-cols-3">
-            {MODES.map((m) => {
-              const href = link(m.mode);
-              const price = m.mode === "FLIGHT" ? flight.cheapest : null;
-              return (
-                <li key={m.mode} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-2xl" aria-hidden="true">
-                      {m.icon}
-                    </span>
-                    <h2 className="text-lg font-bold text-slate-900">{m.title}</h2>
-                  </div>
-                  <p className="mt-3 flex-1 text-sm text-slate-600">{m.text}</p>
-                  {m.mode === "FLIGHT" && (
-                    <p className="mt-3 text-sm text-slate-700" aria-live="polite">
-                      {flight.status === "loading" ? (
-                        <span className="inline-block h-4 w-40 animate-pulse rounded bg-slate-200 motion-reduce:animate-none" />
-                      ) : price ? (
-                        <>
-                          From <span className="text-xl font-extrabold text-slate-900">{money(price.price * travelers, price.currency)}</span>
-                          {travelers > 1 ? ` for ${travelers}` : ""}
-                          {price.durationMinutes ? ` · ${hours(price.durationMinutes)}` : ""} · {price.airline}
-                          {maxPrice !== null && price.price > maxPrice && (
-                            <span className="mt-1 block text-xs font-semibold text-amber-700">Above your {money(maxPrice, currency)} budget per person</span>
+          <OmioLiveOptions
+            from={from}
+            to={to}
+            date={departureDate}
+            returnDate={returnDate}
+            currency={currency}
+            adults={Math.max(1, search.travelers?.adults ?? 1)}
+            maxPrice={maxPrice}
+            onStatus={setOmio}
+          />
+          {omio === "found" && (
+            <a
+              href={all}
+              target="_blank"
+              rel="noopener noreferrer nofollow sponsored"
+              className={cn(
+                "flex min-h-12 w-full items-center justify-center rounded-xl border border-brand-700 px-4 text-sm font-bold text-brand-700 hover:bg-brand-50 sm:w-auto sm:px-8",
+                focusRing,
+              )}
+            >
+              Compare every option on Omio ↗
+            </a>
+          )}
+          {omio === "none" && (
+            <>
+              <p className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-950" role="status">
+                <span className="font-semibold">Live Omio prices aren&apos;t available for this trip right now.</span> Here are timetable options from 12Go instead — you can also check Omio directly below.
+              </p>
+              <TwelveGoOptions from={from} to={to} date={departureDate} returnDate={returnDate} currency={currency} maxPrice={maxPrice} onLoaded={setHasTwelveGo} />
+              <div className={hasTwelveGo ? "border-t border-slate-200 pt-6" : ""}>
+                <h2 className="text-lg font-bold text-slate-900">{hasTwelveGo ? "Prefer Omio?" : `Ways to travel from ${from.split(",")[0]} to ${to.split(",")[0]}`}</h2>
+                <p className="text-sm text-slate-600">
+                  {hasTwelveGo
+                    ? "Compare the same trip on Omio — live times and prices, and you book there."
+                    : "Pick one to see live times and prices on Omio, where you book."}
+                </p>
+              </div>
+              <ul className="grid gap-4 md:grid-cols-3">
+                {MODES.map((m) => {
+                  const href = link(m.mode);
+                  const price = m.mode === "FLIGHT" ? flight.cheapest : null;
+                  return (
+                    <li key={m.mode} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-2xl" aria-hidden="true">
+                          {m.icon}
+                        </span>
+                        <h2 className="text-lg font-bold text-slate-900">{m.title}</h2>
+                      </div>
+                      <p className="mt-3 flex-1 text-sm text-slate-600">{m.text}</p>
+                      {m.mode === "FLIGHT" && (
+                        <p className="mt-3 text-sm text-slate-700" aria-live="polite">
+                          {flight.status === "loading" ? (
+                            <span className="inline-block h-4 w-40 animate-pulse rounded bg-slate-200 motion-reduce:animate-none" />
+                          ) : price ? (
+                            <>
+                              From <span className="text-xl font-extrabold text-slate-900">{money(price.price * travelers, price.currency)}</span>
+                              {travelers > 1 ? ` for ${travelers}` : ""}
+                              {price.durationMinutes ? ` · ${hours(price.durationMinutes)}` : ""} · {price.airline}
+                              {maxPrice !== null && price.price > maxPrice && (
+                                <span className="mt-1 block text-xs font-semibold text-amber-700">Above your {money(maxPrice, currency)} budget per person</span>
+                              )}
+                            </>
+                          ) : (
+                            "No flight price found for these dates."
                           )}
-                        </>
-                      ) : (
-                        "No flight price found for these dates."
+                        </p>
                       )}
-                    </p>
-                  )}
-                  <div className="mt-4 flex flex-col gap-2">
-                    {href && (
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer nofollow sponsored"
-                        className={cn(
-                          "inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-4 text-sm font-bold text-white hover:bg-brand-800",
-                          focusRing,
+                      <div className="mt-4 flex flex-col gap-2">
+                        {href && (
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer nofollow sponsored"
+                            className={cn(
+                              "inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-4 text-sm font-bold text-white hover:bg-brand-800",
+                              focusRing,
+                            )}
+                          >
+                            See {m.plural} on Omio ↗
+                          </a>
                         )}
-                      >
-                        See {m.plural} on Omio ↗
-                      </a>
-                    )}
-                    {m.mode === "FLIGHT" && price && (
-                      <a href={flightsHref} className="text-center text-xs font-semibold text-brand-700 hover:text-brand-900">
-                        Compare all flights on Glooconn
-                      </a>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          <a
-            href={all}
-            target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
-            className={cn(
-              "flex min-h-12 w-full items-center justify-center rounded-xl border border-brand-700 px-4 text-sm font-bold text-brand-700 hover:bg-brand-50 sm:w-auto sm:px-8",
-              focusRing,
-            )}
-          >
-            Compare every option on Omio ↗
-          </a>
+                        {m.mode === "FLIGHT" && price && (
+                          <a href={flightsHref} className="text-center text-xs font-semibold text-brand-700 hover:text-brand-900">
+                            Compare all flights on Glooconn
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+              <a
+                href={all}
+                target="_blank"
+                rel="noopener noreferrer nofollow sponsored"
+                className={cn(
+                  "flex min-h-12 w-full items-center justify-center rounded-xl border border-brand-700 px-4 text-sm font-bold text-brand-700 hover:bg-brand-50 sm:w-auto sm:px-8",
+                  focusRing,
+                )}
+              >
+                Compare every option on Omio ↗
+              </a>
+            </>
+          )}
         </>
       )}
     </div>
