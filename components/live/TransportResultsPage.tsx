@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { TripHeader } from "@/components/results/TripHeader";
 import { TwelveGoOptions } from "@/components/live/TwelveGoOptions";
+import { OmioLiveOptions } from "@/components/live/OmioLiveOptions";
 import { buildOmioResultsLink, type OmioTravelMode } from "@/lib/affiliate/omio";
 import { focusRing } from "@/lib/styles";
 import { cn } from "@/lib/utils";
@@ -116,6 +117,7 @@ export function TransportResultsPage({ search, initialForm, originCode, destinat
       ) : (
         <>
           <TwelveGoOptions from={from} to={to} date={departureDate} returnDate={returnDate} currency={currency} maxPrice={maxPrice} onLoaded={setHasTwelveGo} />
+          <OmioLiveOptions from={from} to={to} date={departureDate} returnDate={returnDate} currency={currency} adults={Math.max(1, search.travelers?.adults ?? 1)} maxPrice={maxPrice} />
           <div className={hasTwelveGo ? "border-t border-slate-200 pt-6" : ""}>
             <h2 className="text-lg font-bold text-slate-900">{hasTwelveGo ? "Prefer Omio?" : `Ways to travel from ${from.split(",")[0]} to ${to.split(",")[0]}`}</h2>
             <p className="text-sm text-slate-600">

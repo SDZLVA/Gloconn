@@ -1,0 +1,106 @@
+import "server-only";
+
+/**
+ * Omio API through RapidAPI (host omio2.p.rapidapi.com, provider RapidAPI-Org)
+ * for the Mixed Transport tab: live trains, buses, flights and ferries with
+ * prices. Unofficial — Omio does not run this API and its own partner API is
+ * closed to us (Omio, 2026-11-10). Bookings still happen on Omio, through
+ * Glooconn's Impact tracking link.
+ *
+ * Key: RAPIDAPI_KEY (the same Vercel Secret as Booking.com / Agoda).
+ * Kill switch: OMIO_API=off. Every HTTP call first takes one unit of quota
+ * (claimCall); over the cap, or no Supabase store → no call, and the page
+ * shows the plain Omio link cards as before. Caps default to a small number
+ * because the free BASIC plan is small: set OMIO_DAILY_CAP / OMIO_MONTHLY_CAP
+ * in Vercel to the plan's real limit.
+ */
+
+import { mapOmioSearch, pickOmioPlace, type OmioSearchResult } from "@/features/omioApi/map";
+import { rapidApiKey } from "@/features/liveHotels/bookingcom/client";
+import { claimCall, readCache, storeConfigured, writeCache } from "@/features/flightsFallback/store";
+
+const HOST = "omio2.p.rapidapi.com";
+const PLACES_PATH = "/locations/search";
+const JOURNEYS_PATH = "/journeys/search";
+const TIMEOUT_MS = 20_000;
+const PLACE_TTL_MS = 30 * 24 * 60 * 60_000;
+const SEARCH_TTL_MS = 6 * 60 * 60_000;
+const EMPTY_TTL_MS = 60 * 60_000;
+
+function cap(name: string, fallback: number): number {
+  const n = Number(process.env[name]);
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : fallback;
+}
+export const omioCaps = () => ({ daily: cap("OMIO_DAILY_CAP", 4), monthly: cap("OMIO_MONTHLY_CAP", 40) });
+
+export function omioApiConfigured(): boolean {
+  return Boolean(rapidApiKey()) && storeConfigured() && process.env.OMIO_API !== "off";
+}
+
+async function call(path: string, params: Record<string, string>): Promise<unknown | null> {
+  const key = rapidApiKey();
+  if (!key) return null;
+  const { daily, monthly } = omioCaps();
+  if (!(await claimCall("omio", daily, monthly))) return null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetch(`https://${HOST}${path}?${new URLSearchParams(params).toString()}`, {
+      headers: { "x-rapidapi-key": key, "x-rapidapi-host": HOST, accept: "application/json" },
+      signal: controller.signal,
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      console.error("[omio] HTTP", response.status, path);
+      return null;
+    }
+    return (await response.json().catch(() => null)) as unknown;
+  } catch (error) {
+    console.error("[omio] call failed", path, error instanceof Error ? error.name : "error");
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function placeId(cityName: string, countryCode: string): Promise<number | null> {
+  const cacheKey = `omio:place:v1:${countryCode}:${cityName.toLowerCase()}`;
+  const hit = await readCache<{ id: number | null }>(cacheKey);
+  if (hit && hit.id !== null) return hit.id;
+  const raw = await call(PLACES_PATH, { query: cityName, locale: "en" });
+  if (raw === null) return null;
+  const id = pickOmioPlace(raw, cityName, countryCode);
+  if (id !== null) await writeCache(cacheKey, { id }, PLACE_TTL_MS);
+  return id;
+}
+
+export type OmioSearchInput = {
+  from: { cityName: string; countryCode: string };
+  to: { cityName: string; countryCode: string };
+  date: string; // YYYY-MM-DD
+  currency: string;
+  adults: number;
+};
+
+/** Null when the API is off, over its cap, or has nothing for this trip. */
+export async function searchOmio(input: OmioSearchInput): Promise<OmioSearchResult | null> {
+  if (!omioApiConfigured()) return null;
+  const cacheKey = `omio:search:v1:${input.from.countryCode}:${input.from.cityName.toLowerCase()}>${input.to.countryCode}:${input.to.cityName.toLowerCase()}:${input.date}:${input.currency}:${input.adults}`;
+  const hit = await readCache<{ result: OmioSearchResult | null }>(cacheKey);
+  if (hit) return hit.result;
+  const [fromId, toId] = await Promise.all([placeId(input.from.cityName, input.from.countryCode), placeId(input.to.cityName, input.to.countryCode)]);
+  if (fromId === null || toId === null || fromId === toId) return null;
+  const raw = await call(JOURNEYS_PATH, {
+    from: String(fromId),
+    to: String(toId),
+    date: input.date,
+    adults: String(input.adults),
+    currency: input.currency,
+    sort: "price",
+    locale: "en",
+  });
+  if (raw === null) return null;
+  const result = mapOmioSearch(raw, input.currency);
+  await writeCache(cacheKey, { result }, result ? SEARCH_TTL_MS : EMPTY_TTL_MS);
+  return result;
+}
