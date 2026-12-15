@@ -27,6 +27,10 @@ const U = "https://unsplash.com/photos/";
 
 /** Photos used on the blog (all checked: "Free to use under the Unsplash License", 2026-11-18). */
 export const PHOTOS = {
+  // Blog post hurghada-red-sea-winter-sun-2026 (checked 2026-12-15: Free to use under the Unsplash License; pages say Hurghada, Egypt).
+  hurghadaAerial: { id: "photo-1722264219947-725d4e20ef23", alt: "Aerial drone view over Hurghada on the Red Sea coast, Egypt", by: "Bahaa Mourad", page: `${U}JQJ2MTtL_TU` },
+  hurghadaReef: { id: "photo-1777715821806-0af9fbd5f3e6", alt: "A school of small orange fish swimming near coral in the Red Sea at Hurghada", by: "OLIVER SCHWANEBERG", page: `${U}wJ-MkrNj2NI` },
+  hurghadaResort: { id: "photo-1722264222007-3e4f1808db3e", alt: "Aerial view of a resort by the water in Hurghada, Egypt", by: "Bahaa Mourad", page: `${U}4wB6TZFvMHQ` },
   // Blog post stockholm-nobel-week-christmas-lucia-2026 (checked 2026-12-10: Free to use under the Unsplash License; Stockholm / Gamla stan).
   stockholmNight: { id: "photo-1630772006786-ea65e7c97a1f", alt: "Stockholm waterfront and city buildings at night", by: "Oscar Nord", page: `${U}VgU7z7SQhIs` },
   stockholmOldTown: { id: "photo-1775503297743-79cbf6aca396", alt: "Colorful buildings along the waterfront in Stockholm's Old Town (Gamla stan)", by: "Mai Sakura", page: `${U}ovCfRHRg2IQ` },
