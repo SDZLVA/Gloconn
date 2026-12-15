@@ -10,6 +10,8 @@ import { checkRateLimitCustom, getClientIp } from "@/lib/api/rateLimit";
 import { placeFromLabel } from "@/features/liveHotels/liteapi/location";
 import { searchOmio } from "@/features/omioApi/client";
 
+export const maxDuration = 30;
+
 const NAME = /^[\p{L}\p{M}0-9 .'’()-]{2,60}$/u;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
