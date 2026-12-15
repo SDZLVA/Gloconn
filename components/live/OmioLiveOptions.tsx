@@ -109,9 +109,33 @@ export function OmioLiveOptions({
         ))}
       </div>
       {shown.length === 0 ? (
-        <p className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-950">
-          {maxPrice !== null ? `Nothing here fits your ${money(maxPrice, currency)} budget per person. Try another way to travel or raise the budget.` : "Nothing found for this way to travel."}
-        </p>
+        (() => {
+          // The list holds the cheapest answers overall, so a dearer mode (often flights) can have a price but no rows here.
+          const chosen = mode === "all" ? null : result.modes.find((m) => m.mode === mode);
+          const href = chosen && maxPrice === null ? link(chosen.mode) : null;
+          if (chosen && href) {
+            return (
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                <p className="text-sm text-slate-700">
+                  {NAME[chosen.mode]}s from <span className="text-xl font-extrabold text-slate-900">{money(chosen.cheapest ?? 0, result.currency)}</span> — see every time on Omio.
+                </p>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow sponsored"
+                  className={cn("inline-flex min-h-11 items-center rounded-xl bg-brand-700 px-4 text-sm font-bold text-white hover:bg-brand-800", focusRing)}
+                >
+                  See {NAME[chosen.mode].toLowerCase()}s on Omio ↗
+                </a>
+              </div>
+            );
+          }
+          return (
+            <p className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-950">
+              {maxPrice !== null ? `Nothing here fits your ${money(maxPrice, currency)} budget per person. Try another way to travel or raise the budget.` : "Nothing found for this way to travel."}
+            </p>
+          );
+        })()
       ) : (
         <ul className="space-y-3">
           {shown.map((j) => {
