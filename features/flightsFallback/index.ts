@@ -18,6 +18,7 @@ import { mergeFlights, type DataFlightsSearch } from "@/features/flightsData/map
 import { searchGoogle, searchSkyscanner } from "@/features/flightsFallback/providers";
 import { claimVisitor, readCache, storeConfigured, writeCache } from "@/features/flightsFallback/store";
 import { duffelConfigured, searchDuffelFlights } from "@/features/duffel/client";
+import { nuiteeFlightsEnabled, searchNuiteeFlights } from "@/features/nuiteeFlights/client";
 import type { Flight } from "@/types/models";
 
 const LIVE_TTL_MS = 6 * 60 * 60_000;
@@ -25,7 +26,7 @@ const EMPTY_TTL_MS = 60 * 60_000;
 // One search can ask twice (Packages + Flights tab); 6 ≈ 3–6 searches a day.
 export const VISITOR_LIMIT = 6;
 
-export type FlightsSource = "travelpayouts" | "skyscanner" | "google" | "duffel" | "none";
+export type FlightsSource = "travelpayouts" | "skyscanner" | "google" | "duffel" | "nuitee" | "none";
 export type FallbackResult = {
   flights: Flight[];
   source: FlightsSource;
@@ -60,7 +61,24 @@ export const ENOUGH_SAVED_FARES = 5;
 /** Duffel branch switch: true = Duffel is the only flight source. */
 const DUFFEL_ONLY = true;
 
+/**
+ * The normal chain, plus Nuitee (LiteAPI) prices added alongside when Nuitee
+ * flights are on (full search only; never in the quick first answer).
+ */
 export async function searchFlightsWithFallback(
+  search: DataFlightsSearch,
+  options: { visitor: string; destinationId?: string; debug?: boolean; only?: string; quick?: boolean },
+): Promise<FallbackResult> {
+  if (options.quick || !nuiteeFlightsEnabled() || (options.debug && options.only)) return searchChain(search, options);
+  const [base, nuitee] = await Promise.all([
+    searchChain(search, options),
+    searchNuiteeFlights(search, options.destinationId ?? "").catch(() => [] as Flight[]),
+  ]);
+  if (nuitee.length === 0) return base;
+  return { ...base, flights: mergeFlights(base.flights, nuitee), source: base.flights.length > 0 ? base.source : "nuitee" };
+}
+
+async function searchChain(
   search: DataFlightsSearch,
   /**
    * quick (Milestone 57): free sources only — saved fares and the saved live
