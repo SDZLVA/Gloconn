@@ -35,3 +35,13 @@ describe("mapNuiteeFlights", () => {
     assert.equal(mapNuiteeFlights(null, search).length, 0);
   });
 });
+
+describe("nuitee exact link", () => {
+  it("builds a Google Flights link for the exact flight", () => {
+    const raw = { data: [{ journeys: [{ journeyKey: "k", offers: [{ offerId: "A", pricing: { display: { total: 50, currency: "EUR" } } }],
+      segments: [seg("OUTBOUND", "MXP", "CDG", "2027-02-10T11:40:00", "2027-02-10T13:15:00", 95, "U2", "3807")] }] }] };
+    const [f] = mapNuiteeFlights(raw, { ...search, origin: "MXP", destination: "CDG", departureDate: "2027-02-10", adults: 1, currency: "EUR" });
+    assert.equal(f.sourceExact, true);
+    assert.match(f.sourceUrl ?? "", /^https:\/\/www\.google\.com\/travel\/flights\?/);
+  });
+});
