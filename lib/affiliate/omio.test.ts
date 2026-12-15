@@ -43,3 +43,25 @@ describe("omio links (milestone 53)", () => {
   });
 });
 
+
+describe("omio exact stops", () => {
+  it("opens results from exact stops when given", () => {
+  const url = buildOmioResultsLink({
+    from: "Milan, Italy",
+    to: "Rome, Italy",
+    departureDate: "2027-01-10",
+    travelMode: "BUS",
+    currency: "EUR",
+    fromStop: "Milano, Autostazione Lampugnano",
+    toStop: "Roma, Autostazione Tiburtina",
+  });
+  assert.ok(url);
+  const inner = new URL(new URL(url).searchParams.get("u") ?? "");
+  assert.equal(inner.searchParams.get("departurePosTerm"), "Milano, Autostazione Lampugnano");
+  assert.equal(inner.searchParams.get("arrivalPosTerm"), "Roma, Autostazione Tiburtina");
+  assert.equal(inner.searchParams.get("travelMode"), "BUS");
+  const plain = buildOmioResultsLink({ from: "Milan, Italy", to: "Rome, Italy", departureDate: "2027-01-10", fromStop: "x" });
+  const plainInner = new URL(new URL(plain ?? "").searchParams.get("u") ?? "");
+  assert.equal(plainInner.searchParams.get("departurePosTerm"), "Milan");
+});
+});

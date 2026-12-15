@@ -79,6 +79,9 @@ export type OmioResultsSearch = {
   returnDate?: string | null;
   travelMode?: OmioTravelMode | null;
   currency?: string | null;
+  /** Exact station / airport names (as Omio spells them) to open results from that stop instead of the whole city. */
+  fromStop?: string | null;
+  toStop?: string | null;
 };
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -88,7 +91,15 @@ export function buildOmioResultsLink(search: OmioResultsSearch): string | null {
   const from = (search.from.split(",")[0] ?? "").trim();
   const to = (search.to.split(",")[0] ?? "").trim();
   if (!from || !to || from.toLowerCase() === to.toLowerCase() || !ISO.test(search.departureDate)) return null;
-  const params = new URLSearchParams({ departurePosTerm: from, arrivalPosTerm: to, departureDate: search.departureDate });
+  const stop = (value: string | null | undefined, city: string) => {
+    const v = (value ?? "").trim();
+    return v.length >= 3 && v.length <= 80 ? v : city;
+  };
+  const params = new URLSearchParams({
+    departurePosTerm: stop(search.fromStop, from),
+    arrivalPosTerm: stop(search.toStop, to),
+    departureDate: search.departureDate,
+  });
   if (search.returnDate && ISO.test(search.returnDate) && search.returnDate >= search.departureDate) params.set("returnDate", search.returnDate);
   if (search.travelMode) params.set("travelMode", search.travelMode);
   if (search.currency && /^[A-Z]{3}$/.test(search.currency)) params.set("currency", search.currency);

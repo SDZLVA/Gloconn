@@ -77,7 +77,8 @@ export function OmioLiveOptions({
   if (!result) return null;
 
   const shown: OmioJourney[] = result.journeys.filter((j) => (mode === "all" || j.mode === mode) && (maxPrice === null || j.price <= maxPrice));
-  const link = (m: OmioApiMode | null) => buildOmioResultsLink({ from, to, departureDate: date, returnDate, travelMode: m ? TRAVEL_MODE[m] : null, currency });
+  const link = (m: OmioApiMode | null, fromStop?: string, toStop?: string) =>
+    buildOmioResultsLink({ from, to, departureDate: date, returnDate, travelMode: m ? TRAVEL_MODE[m] : null, currency, fromStop, toStop });
 
   return (
     <section className="space-y-4" aria-labelledby="omio-live-title">
@@ -139,7 +140,7 @@ export function OmioLiveOptions({
       ) : (
         <ul className="space-y-3">
           {shown.map((j) => {
-            const href = link(j.mode);
+            const href = link(j.mode, j.from, j.to);
             return (
               <li key={j.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-xl" aria-hidden="true">
