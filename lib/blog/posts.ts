@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "hurghada-red-sea-winter-sun-2026",
+    title: "Hurghada winter sun 2026/27: more flights for Christmas, entry rules and how to get around",
+    description:
+      "Hurghada demand is up 20% in 2026. Extra Condor flights to 10 Jan, Air Cairo's new hub, visa rules, Giftun Island and how to reach your hotel from the airport.",
+    published: "2026-12-15",
+    readMinutes: 7,
+    tags: ["Hurghada", "Egypt", "Winter sun", "Red Sea", "Beach", "Winter"],
+    photo: "hurghadaAerial",
+  },
+  {
     slug: "maldives-winter-sun-2026",
     title: "Maldives winter sun 2026/27: new Paris flights, entry rules and how to reach your island",
     description:
