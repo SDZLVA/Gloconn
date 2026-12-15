@@ -37,11 +37,17 @@ export function omioApiConfigured(): boolean {
   return Boolean(rapidApiKey()) && storeConfigured() && process.env.OMIO_API !== "off";
 }
 
-async function call(path: string, params: Record<string, string>): Promise<unknown | null> {
+async function call(path: string, params: Record<string, string>, trace?: string[]): Promise<unknown | null> {
   const key = rapidApiKey();
-  if (!key) return null;
+  if (!key) {
+    trace?.push("no RAPIDAPI_KEY");
+    return null;
+  }
   const { daily, monthly } = omioCaps();
-  if (!(await claimCall("omio", daily, monthly))) return null;
+  if (!(await claimCall("omio", daily, monthly))) {
+    trace?.push(`${path}: over the cap (or no store) — skipped`);
+    return null;
+  }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
@@ -52,24 +58,27 @@ async function call(path: string, params: Record<string, string>): Promise<unkno
     });
     if (!response.ok) {
       console.error("[omio] HTTP", response.status, path);
+      trace?.push(`${path}: HTTP ${response.status}`);
       return null;
     }
     return (await response.json().catch(() => null)) as unknown;
   } catch (error) {
     console.error("[omio] call failed", path, error instanceof Error ? error.name : "error");
+    trace?.push(`${path}: ${error instanceof Error ? error.name : "error"}`);
     return null;
   } finally {
     clearTimeout(timer);
   }
 }
 
-async function placeId(cityName: string, countryCode: string): Promise<number | null> {
+async function placeId(cityName: string, countryCode: string, trace?: string[]): Promise<number | null> {
   const cacheKey = `omio:place:v1:${countryCode}:${cityName.toLowerCase()}`;
   const hit = await readCache<{ id: number | null }>(cacheKey);
   if (hit && hit.id !== null) return hit.id;
-  const raw = await call(PLACES_PATH, { query: cityName, locale: "en" });
+  const raw = await call(PLACES_PATH, { query: cityName, locale: "en" }, trace);
   if (raw === null) return null;
   const id = pickOmioPlace(raw, cityName, countryCode);
+  if (id === null) trace?.push(`place ${cityName}/${countryCode}: no match in ${Array.isArray(raw) ? raw.length : typeof raw} results`);
   if (id !== null) await writeCache(cacheKey, { id }, PLACE_TTL_MS);
   return id;
 }
@@ -83,12 +92,15 @@ export type OmioSearchInput = {
 };
 
 /** Null when the API is off, over its cap, or has nothing for this trip. */
-export async function searchOmio(input: OmioSearchInput): Promise<OmioSearchResult | null> {
-  if (!omioApiConfigured()) return null;
+export async function searchOmio(input: OmioSearchInput, trace?: string[]): Promise<OmioSearchResult | null> {
+  if (!omioApiConfigured()) {
+    trace?.push("not configured (no key, no store, or OMIO_API=off)");
+    return null;
+  }
   const cacheKey = `omio:search:v1:${input.from.countryCode}:${input.from.cityName.toLowerCase()}>${input.to.countryCode}:${input.to.cityName.toLowerCase()}:${input.date}:${input.currency}:${input.adults}`;
   const hit = await readCache<{ result: OmioSearchResult | null }>(cacheKey);
   if (hit) return hit.result;
-  const [fromId, toId] = await Promise.all([placeId(input.from.cityName, input.from.countryCode), placeId(input.to.cityName, input.to.countryCode)]);
+  const [fromId, toId] = await Promise.all([placeId(input.from.cityName, input.from.countryCode, trace), placeId(input.to.cityName, input.to.countryCode, trace)]);
   if (fromId === null || toId === null || fromId === toId) return null;
   const raw = await call(JOURNEYS_PATH, {
     from: String(fromId),
@@ -98,9 +110,10 @@ export async function searchOmio(input: OmioSearchInput): Promise<OmioSearchResu
     currency: input.currency,
     sort: "price",
     locale: "en",
-  });
+  }, trace);
   if (raw === null) return null;
   const result = mapOmioSearch(raw, input.currency);
+  if (!result) trace?.push(`journeys: answer not usable (${JSON.stringify(raw)?.slice(0, 160)})`);
   await writeCache(cacheKey, { result }, result ? SEARCH_TTL_MS : EMPTY_TTL_MS);
   return result;
 }
