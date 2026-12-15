@@ -20,8 +20,8 @@ import { rapidApiKey } from "@/features/liveHotels/bookingcom/client";
 import { claimCall, readCache, storeConfigured, writeCache } from "@/features/flightsFallback/store";
 
 const HOST = "omio2.p.rapidapi.com";
-const PLACES_PATH = "/locations/search";
-const JOURNEYS_PATH = "/journeys/search";
+const PLACES_PATH = "/api/omio/v1/locations/search";
+const JOURNEYS_PATH = "/api/omio/v1/journeys/search";
 const TIMEOUT_MS = 20_000;
 const PLACE_TTL_MS = 30 * 24 * 60 * 60_000;
 const SEARCH_TTL_MS = 6 * 60 * 60_000;
@@ -75,7 +75,8 @@ async function call(path: string, params: Record<string, string>, trace?: string
       }
       if (!response.ok) {
         console.error("[omio] HTTP", response.status, path);
-        trace?.push(`${path}: HTTP ${response.status}`);
+        const body = trace ? await response.text().catch(() => "") : "";
+        trace?.push(`${path}: HTTP ${response.status} ${body.slice(0, 200)}`);
         return null;
       }
       return (await response.json().catch(() => null)) as unknown;
