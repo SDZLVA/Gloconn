@@ -75,7 +75,8 @@ async function call(path: string, params: Record<string, string>, trace?: string
       }
       if (!response.ok) {
         console.error("[omio] HTTP", response.status, path);
-        trace?.push(`${path}: HTTP ${response.status}`);
+        const body = trace ? await response.text().catch(() => "") : "";
+        trace?.push(`${path}: HTTP ${response.status} ${body.slice(0, 200)}`);
         return null;
       }
       return (await response.json().catch(() => null)) as unknown;
