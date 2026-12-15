@@ -10,6 +10,8 @@ import { checkRateLimitCustom, getClientIp } from "@/lib/api/rateLimit";
 import { placeFromLabel } from "@/features/liveHotels/liteapi/location";
 import { searchOmio } from "@/features/omioApi/client";
 
+export const maxDuration = 30;
+
 const NAME = /^[\p{L}\p{M}0-9 .'’()-]{2,60}$/u;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -31,6 +33,8 @@ export async function GET(request: Request) {
   }
   const rate = checkRateLimitCustom(`omio:${getClientIp(request)}`, 12, 60);
   if (!rate.allowed) return json({ ok: false, result: null }, 429);
-  const result = await searchOmio({ from, to, date, currency, adults });
-  return json({ ok: Boolean(result), result });
+  const trace: string[] = [];
+  const result = await searchOmio({ from, to, date, currency, adults }, trace);
+  // ?debug=1 shows why a search had no answer (HTTP statuses only, never the key).
+  return json({ ok: Boolean(result), result, ...(url.searchParams.get("debug") === "1" ? { trace } : {}) });
 }
