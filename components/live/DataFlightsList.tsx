@@ -127,8 +127,8 @@ export function DataFlightsList({ flights, travelers, roundTrip }: { flights: Fl
     <div className="space-y-4">
       <p className="text-xs text-slate-500">
         {flights.some((f) => f.source === "duffel") ? "Live prices straight from the airlines. Book here on Glooconn — the price is checked again before you pay." : (() => {
-          const live = [...new Set(flights.map((f) => f.source).filter((x) => x === "google" || x === "skyscanner"))].map((x) =>
-            x === "google" ? "Google Flights" : "Skyscanner",
+          const live = [...new Set(flights.map((f) => f.source).filter((x) => x === "google" || x === "skyscanner" || x === "nuitee"))].map((x) =>
+            x === "google" ? "Google Flights" : x === "nuitee" ? "Nuitee" : "Skyscanner",
           );
           const saved = flights.some((f) => !f.source || f.source === "travelpayouts");
           const parts = [
@@ -193,7 +193,7 @@ export function DataFlightsList({ flights, travelers, roundTrip }: { flights: Fl
                 >
                   Book on Glooconn
                 </a>
-              ) : (flight.source === "skyscanner" || (flight.source === "google" && flight.sourceExact)) && flight.sourceUrl ? (
+              ) : (flight.source === "skyscanner" || ((flight.source === "google" || flight.source === "nuitee") && flight.sourceExact)) && flight.sourceUrl ? (
                 <>
                   <a
                     href={flight.sourceUrl}
@@ -201,7 +201,7 @@ export function DataFlightsList({ flights, travelers, roundTrip }: { flights: Fl
                     rel="noopener noreferrer nofollow"
                     className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-4 text-sm font-bold text-white hover:bg-brand-800"
                   >
-                    {flight.source === "google" ? "Book this flight on Google Flights ↗" : "Book on Skyscanner ↗"}
+                    {flight.source === "nuitee" ? "Check this flight on Google Flights ↗" : flight.source === "google" ? "Book this flight on Google Flights ↗" : "Book on Skyscanner ↗"}
                   </a>
                   {link && (
                     <a href={link.href} target="_blank" rel="noopener noreferrer nofollow" className="text-center text-xs font-semibold text-brand-700 hover:text-brand-900">

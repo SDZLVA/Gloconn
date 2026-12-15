@@ -6,6 +6,7 @@
  */
 
 import type { DataFlightsSearch } from "@/features/flightsData/map";
+import { googleExactFlightUrl, type GoogleSegment } from "@/features/flightsFallback/googleLink";
 import type { Flight, FlightLeg } from "@/types/models/flight";
 
 type Json = Record<string, unknown>;
@@ -92,6 +93,17 @@ export function mapNuiteeFlights(raw: unknown, search: DataFlightsSearch, destin
     const back = legOf(backSeg);
     if (!out) continue;
     if (search.returnDate && !back) continue;
+    const gSegs: GoogleSegment[] = outSeg.map((g) => ({
+      from: str(g.originCode) ?? "",
+      to: str(g.destinationCode) ?? "",
+      date: (localTime(g.departureTime).split(" ")[0] ?? ""),
+      airline: str(obj(g.carrier).marketingCode) ?? "",
+      number: String(str(obj(g.flight).marketingNumber) ?? "").replace(/^\D+/, "").replace(/^0+(?=\d)/, ""),
+    }));
+    const exactUrl = googleExactFlightUrl(
+      { departureDate: search.departureDate, returnDate: search.returnDate, adults: search.adults, children: search.children, infants: search.infants, currency: search.currency },
+      gSegs,
+    );
     const bags = obj(best.offer.baggage);
     const terms = obj(best.offer.terms);
     const toLeg = (l: NonNullable<typeof out>): FlightLeg => {
@@ -120,6 +132,7 @@ export function mapNuiteeFlights(raw: unknown, search: DataFlightsSearch, destin
       refundable: typeof terms.refundable === "boolean" ? terms.refundable : null,
       changeable: typeof terms.changeable === "boolean" ? terms.changeable : null,
       source: "nuitee",
+      ...(exactUrl ? { sourceUrl: exactUrl, sourceExact: true } : {}),
     } as Flight);
   }
   return flights.sort((a, b) => a.price - b.price).slice(0, 30);
