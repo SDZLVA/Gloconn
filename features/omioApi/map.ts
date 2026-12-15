@@ -80,7 +80,7 @@ function mapJourney(raw: unknown): OmioJourney | null {
 }
 
 /** Outbound journeys of a /journeys/search answer, cheapest first. `limit` per mode keeps every way to travel visible. */
-export function mapOmioSearch(raw: unknown, fallbackCurrency: string, perMode = 3): OmioSearchResult | null {
+export function mapOmioSearch(raw: unknown, fallbackCurrency: string, perMode = 8): OmioSearchResult | null {
   if (!isObj(raw) || !Array.isArray(raw.outbound)) return null;
   const all = raw.outbound.map(mapJourney).filter((j): j is OmioJourney => j !== null);
   const currency = str(raw.currency) || fallbackCurrency;
@@ -100,4 +100,11 @@ export function mapOmioSearch(raw: unknown, fallbackCurrency: string, perMode = 
   ).sort((a, b) => a.price - b.price);
   if (modes.length === 0) return null;
   return { currency, modes, journeys };
+}
+
+/** Adds the rows of a mode-only search (e.g. flights) to a result; the cheapest first. */
+export function mergeOmioMode(base: OmioSearchResult, extra: OmioSearchResult): OmioSearchResult {
+  const seen = new Set(base.journeys.map((j) => j.id));
+  const journeys = [...base.journeys, ...extra.journeys.filter((j) => !seen.has(j.id))].sort((a, b) => a.price - b.price);
+  return { currency: base.currency, modes: base.modes, journeys };
 }

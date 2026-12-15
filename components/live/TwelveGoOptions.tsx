@@ -200,7 +200,6 @@ export function TwelveGoOptions({
           })()}
         </div>
       )}
-      <p className="text-xs text-slate-500">Powered by 12Go. Glooconn may earn a commission.</p>
     </section>
   );
 }

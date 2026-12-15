@@ -15,7 +15,7 @@ import "server-only";
  * in Vercel to the plan's real limit.
  */
 
-import { mapOmioSearch, pickOmioPlace, type OmioSearchResult } from "@/features/omioApi/map";
+import { mapOmioSearch, mergeOmioMode, pickOmioPlace, type OmioApiMode, type OmioSearchResult } from "@/features/omioApi/map";
 import { rapidApiKey } from "@/features/liveHotels/bookingcom/client";
 import { claimCall, readCache, storeConfigured, writeCache } from "@/features/flightsFallback/store";
 
@@ -133,7 +133,20 @@ export async function searchOmio(input: OmioSearchInput, trace?: string[]): Prom
     locale: "en",
   }, trace);
   if (raw === null) return null;
-  const result = mapOmioSearch(raw, input.currency);
+  let result = mapOmioSearch(raw, input.currency);
+  if (result) {
+    // The first page holds the cheapest answers overall, so a dearer mode (usually flights) can have a price but no rows.
+    const missing = (["flight", "train", "bus", "ferry"] as OmioApiMode[]).find((m) => result!.modes.some((x) => x.mode === m) && !result!.journeys.some((j) => j.mode === m));
+    if (missing) {
+      const more = await call(
+        JOURNEYS_PATH,
+        { from: String(fromId), to: String(toId), date: input.date, adults: String(input.adults), currency: input.currency, sort: "price", locale: "en", mode: missing },
+        trace,
+      );
+      const extra = more === null ? null : mapOmioSearch(more, input.currency);
+      if (extra) result = mergeOmioMode(result, extra);
+    }
+  }
   if (!result) trace?.push(`journeys: answer not usable (${JSON.stringify(raw)?.slice(0, 160)})`);
   await writeCache(cacheKey, { result }, result ? SEARCH_TTL_MS : EMPTY_TTL_MS);
   return result;
