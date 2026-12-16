@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "krakow-christmas-market-2026",
+    title: "Kraków Christmas market 2026: open to 1 Jan, szopki, what to eat and how to reach the Main Square",
+    description:
+      "Kraków's Christmas market runs on the Main Square to 1 Jan 2027. Dates, szopki, food, flights and how to reach the Old Town by train, tram or car.",
+    published: "2026-12-16",
+    readMinutes: 6,
+    tags: ["Christmas markets", "Kraków", "Poland", "Winter", "City break"],
+    photo: "krakowMainSquareNight",
+  },
+  {
     slug: "hurghada-red-sea-winter-sun-2026",
     title: "Hurghada winter sun 2026/27: more flights for Christmas, entry rules and how to get around",
     description:
