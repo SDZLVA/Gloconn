@@ -27,6 +27,10 @@ const U = "https://unsplash.com/photos/";
 
 /** Photos used on the blog (all checked: "Free to use under the Unsplash License", 2026-11-18). */
 export const PHOTOS = {
+  // Blog post krakow-christmas-market-2026 (checked 2026-12-16: Free to use under the Unsplash License; pages say Kraków, Poland).
+  krakowMainSquareNight: { id: "photo-1734954912065-bbdc1b40d3c2", alt: "Kraków Main Square at night with the lit St. Mary's Basilica and the Cloth Hall", by: "Jacob Fryer", page: `${U}5uln1WnDd4g` },
+  krakowChristmasTree: { id: "photo-1770672194153-d78059790d11", alt: "Historic square in Kraków with an illuminated church and a Christmas tree at night", by: "Ahmed Almakhzanji", page: `${U}JFtPglB5Qrc` },
+  krakowTownHall: { id: "photo-1716112198411-202804df578c", alt: "Kraków Main Square with the Cloth Hall and the Town Hall Tower", by: "Aga Silva", page: `${U}47EBQPf4ZE8` },
   // Blog post hurghada-red-sea-winter-sun-2026 (checked 2026-12-15: Free to use under the Unsplash License; pages say Hurghada, Egypt).
   hurghadaAerial: { id: "photo-1722264219947-725d4e20ef23", alt: "Aerial drone view over Hurghada on the Red Sea coast, Egypt", by: "Bahaa Mourad", page: `${U}JQJ2MTtL_TU` },
   hurghadaReef: { id: "photo-1777715821806-0af9fbd5f3e6", alt: "A school of small orange fish swimming near coral in the Red Sea at Hurghada", by: "OLIVER SCHWANEBERG", page: `${U}wJ-MkrNj2NI` },
