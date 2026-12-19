@@ -27,6 +27,10 @@ const U = "https://unsplash.com/photos/";
 
 /** Photos used on the blog (all checked: "Free to use under the Unsplash License", 2026-11-18). */
 export const PHOTOS = {
+  // Blog post lisbon-christmas-new-year-2026 (checked 2026-12-19: Free to use under the Unsplash License; pages say Lisbon / Lisboa, Portugal).
+  lisbonWonderland: { id: "photo-1639143099806-c478c2a2864c", alt: "Ferris wheel and Christmas lights in Lisbon", by: "Letícia Fracalossi", page: `${U}OPfXoPU9gTE` },
+  lisbonRossioMarket: { id: "photo-1701008535147-f4b1e41cc836", alt: "The Christmas market on Rossio Square in Lisbon", by: "Ivan Rohovchenko", page: `${U}XweSRIKndVc` },
+  lisbonXmasTree: { id: "photo-1766516450999-0d4c020a6339", alt: "A lit Christmas tree at night in Lisbon", by: "Aleksandr Zaitsev", page: `${U}jpproOQXi2c` },
   // Blog post krakow-christmas-market-2026 (checked 2026-12-16: Free to use under the Unsplash License; pages say Kraków, Poland).
   krakowMainSquareNight: { id: "photo-1734954912065-bbdc1b40d3c2", alt: "Kraków Main Square at night with the lit St. Mary's Basilica and the Cloth Hall", by: "Jacob Fryer", page: `${U}5uln1WnDd4g` },
   krakowChristmasTree: { id: "photo-1770672194153-d78059790d11", alt: "Historic square in Kraków with an illuminated church and a Christmas tree at night", by: "Ahmed Almakhzanji", page: `${U}JFtPglB5Qrc` },
