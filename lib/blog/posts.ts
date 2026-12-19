@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "lisbon-christmas-new-year-2026",
+    title: "Lisbon at Christmas and New Year 2026/27: lights to 6 Jan, Wonderland and free NYE fireworks",
+    description:
+      "Lisbon Christmas lights run to 6 Jan, Wonderland to 3 Jan, plus a free New Year party with drones and fireworks. Dates, food, flights and how to get around.",
+    published: "2026-12-19",
+    readMinutes: 6,
+    tags: ["Lisbon", "Portugal", "Christmas", "New Year", "Christmas markets", "Winter"],
+    photo: "lisbonWonderland",
+  },
+  {
     slug: "krakow-christmas-market-2026",
     title: "Kraków Christmas market 2026: open to 1 Jan, szopki, what to eat and how to reach the Main Square",
     description:
