@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "osaka-winter-lights-2026",
+    title: "Osaka winter lights 2026: free Midosuji walk to 31 Dec, Nakanoshima shows to 25 Dec and what to eat",
+    description:
+      "Osaka is a top December pick. Free 4 km Midosuji lights to 31 Dec, Nakanoshima shows to 25 Dec, street food and how to reach the lights by metro.",
+    published: "2026-12-21",
+    readMinutes: 6,
+    tags: ["Osaka", "Japan", "Winter lights", "Illumination", "New Year", "Winter"],
+    photo: "osakaTreesLights",
+  },
+  {
     slug: "lisbon-christmas-new-year-2026",
     title: "Lisbon at Christmas and New Year 2026/27: lights to 6 Jan, Wonderland and free NYE fireworks",
     description:
