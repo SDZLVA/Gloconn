@@ -27,6 +27,10 @@ const U = "https://unsplash.com/photos/";
 
 /** Photos used on the blog (all checked: "Free to use under the Unsplash License", 2026-11-18). */
 export const PHOTOS = {
+  // Blog post reykjavik-new-year-2026 (checked 2026-12-21: Free to use under the Unsplash License; pages say Reykjavík, Iceland).
+  reykjavikSkyline: { id: "photo-1786484808199-02350d700fde", alt: "Reykjavik skyline with Hallgrímskirkja church at sunset", by: "Oskar Kadaksoo", page: `${U}ycZfsztO1Ww` },
+  reykjavikColourful: { id: "photo-1762339863587-ec68da099cd8", alt: "Street with colourful buildings in Reykjavik with the city skyline behind", by: "Vivek", page: `${U}OuNvIgTFoWo` },
+  reykjavikSunset: { id: "photo-1769566338145-ff7cef4520bf", alt: "Buildings in Reykjavik under a sunset sky", by: "Kevin Zhou", page: `${U}4MzGWRj3dwk` },
   // Blog post lisbon-christmas-new-year-2026 (checked 2026-12-19: Free to use under the Unsplash License; pages say Lisbon / Lisboa, Portugal).
   lisbonWonderland: { id: "photo-1639143099806-c478c2a2864c", alt: "Ferris wheel and Christmas lights in Lisbon", by: "Letícia Fracalossi", page: `${U}OPfXoPU9gTE` },
   lisbonRossioMarket: { id: "photo-1701008535147-f4b1e41cc836", alt: "The Christmas market on Rossio Square in Lisbon", by: "Ivan Rohovchenko", page: `${U}XweSRIKndVc` },
