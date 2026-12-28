@@ -31,10 +31,22 @@ export const PHOTOS = {
   athensAcropolisGolden: { id: "photo-1603565816030-6b389eeb23cb", alt: "The Parthenon and the Acropolis ruins seen from Filopappou hill in Athens", by: "Constantinos Kollias", page: `${U}yqBvJJ8jGBQ` },
   athensSyntagmaParliament: { id: "photo-1747560249491-25708b62b71a", alt: "The Greek Parliament building above Syntagma Square in Athens", by: "Adrien Olichon", page: `${U}Pz4GKAw23p8` },
   athensParthenonHill: { id: "photo-1681507933900-d8eaf9bb29e6", alt: "The Parthenon on the Acropolis hill in Athens", by: "Z Guan", page: `${U}QUA9ETkq0kA` },
+  // Blog post rio-reveillon-copacabana-2027 (checked 2026-12-28: Free to use under the Unsplash License; pages say Rio de Janeiro, Brazil).
+  rioCopacabanaSkyline: { id: "photo-1785772634807-ab48aa0ae728", alt: "Copacabana beach, ocean waves and the city skyline in Rio de Janeiro", by: "Ben Tripp", page: `${U}LphLcWRvXTU` },
+  rioSugarloafCableCar: { id: "photo-1627218562244-f7e84f214fab", alt: "A cable car on Sugarloaf Mountain above Rio de Janeiro", by: "FUJIDUDEZ", page: `${U}MsT4tHdi0MM` },
+  rioChristSunset: { id: "photo-1775958489123-2101d2be03d4", alt: "Christ the Redeemer statue overlooking Rio de Janeiro at sunset", by: "Alan Aprilio", page: `${U}zUJFq4YOYIQ` },
+  // Blog post harbin-ice-snow-world-2027 (checked 2026-12-28: Free to use under the Unsplash License; Harbin, China).
+  harbinIceFerrisWheel: { id: "photo-1716308352490-271359910f14", alt: "Ice sculptures and a Ferris wheel at Harbin Ice and Snow World", by: "lin zhaohai", page: `${U}HjnrjKUUhlY` },
+  harbinSaintSophia: { id: "photo-1644471397613-934d7cecc88b", alt: "Saint Sophia Cathedral in Harbin at night", by: "Max Zhang", page: `${U}6xu5uCezzm0` },
+  harbinIceCastle: { id: "photo-1552418033-d68b553926d2", alt: "A white ice castle at Harbin Ice World", by: "Erica Li", page: `${U}HsqB3X2tiOA` },
   // Blog post osaka-winter-lights-2026 (checked 2026-12-21: Free to use under the Unsplash License; pages say Osaka, Japan).
   osakaTreesLights: { id: "photo-1681913784306-680ad6c9269d", alt: "Trees wrapped in lights at night in Osaka, Japan", by: "Daniel Newman", page: `${U}5YqNUXmWCiM` },
   osakaDotonboriLanterns: { id: "photo-1786384454651-0ccd12287f5c", alt: "Paper lanterns along a bridge railing near Dotonbori in Osaka at night", by: "Stefan Szankowski", page: `${U}_SmxJvIdtz0` },
   osakaTsutenkaku: { id: "photo-1778758149416-349404077728", alt: "Tsutenkaku Tower lit up at night in Osaka", by: "Ricky T", page: `${U}ZIrRunyFGSg` },
+  // Blog post reykjavik-new-year-2026 (checked 2026-12-21: Free to use under the Unsplash License; pages say Reykjavík, Iceland).
+  reykjavikSkyline: { id: "photo-1786484808199-02350d700fde", alt: "Reykjavik skyline with Hallgrímskirkja church at sunset", by: "Oskar Kadaksoo", page: `${U}ycZfsztO1Ww` },
+  reykjavikColourful: { id: "photo-1762339863587-ec68da099cd8", alt: "Street with colourful buildings in Reykjavik with the city skyline behind", by: "Vivek", page: `${U}OuNvIgTFoWo` },
+  reykjavikSunset: { id: "photo-1769566338145-ff7cef4520bf", alt: "Buildings in Reykjavik under a sunset sky", by: "Kevin Zhou", page: `${U}4MzGWRj3dwk` },
   // Blog post lisbon-christmas-new-year-2026 (checked 2026-12-19: Free to use under the Unsplash License; pages say Lisbon / Lisboa, Portugal).
   lisbonWonderland: { id: "photo-1639143099806-c478c2a2864c", alt: "Ferris wheel and Christmas lights in Lisbon", by: "Letícia Fracalossi", page: `${U}OPfXoPU9gTE` },
   lisbonRossioMarket: { id: "photo-1701008535147-f4b1e41cc836", alt: "The Christmas market on Rossio Square in Lisbon", by: "Ivan Rohovchenko", page: `${U}XweSRIKndVc` },

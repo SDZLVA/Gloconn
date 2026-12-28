@@ -36,6 +36,26 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     photo: "athensAcropolisGolden",
   },
   {
+    slug: "rio-reveillon-copacabana-2027",
+    title: "Rio New Year's Eve 2027: Copacabana plan, metro passport, road closures and what to bring",
+    description:
+      "Rio expects 2.5 million on Copacabana on 31 Dec: free stages, 12 minutes of fireworks and 2,027 drones. Metro passport, closures and banned items.",
+    published: "2026-12-28",
+    readMinutes: 6,
+    tags: ["Rio de Janeiro", "Brazil", "New Year", "Réveillon", "Copacabana", "Winter sun"],
+    photo: "rioCopacabanaSkyline",
+  },
+  {
+    slug: "harbin-ice-snow-world-2027",
+    title: "Harbin Ice and Snow World 2026/27: dates, ¥328 tickets, Frozen zone and how to get to the park",
+    description:
+      "Harbin Ice and Snow World opened on 16 Dec 2026, bigger than ever. Ticket prices, New Year's Eve sellout, Sun Island, cold tips and how to reach the park.",
+    published: "2026-12-28",
+    readMinutes: 6,
+    tags: ["Harbin", "China", "Ice festival", "Winter", "Asia"],
+    photo: "harbinIceFerrisWheel",
+  },
+  {
     slug: "osaka-winter-lights-2026",
     title: "Osaka winter lights 2026: free Midosuji walk to 31 Dec, Nakanoshima shows to 25 Dec and what to eat",
     description:
@@ -44,6 +64,16 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["Osaka", "Japan", "Winter lights", "Illumination", "New Year", "Winter"],
     photo: "osakaTreesLights",
+  },
+  {
+    slug: "reykjavik-new-year-2026",
+    title: "Reykjavik New Year's Eve 2026: bonfires, fireworks, Yule Lads and how to get from the airport",
+    description:
+      "Reykjavik's free New Year's Eve: ten bonfires, midnight fireworks, Yule Lads to 24 Dec. Dates, food, flights and how to reach the centre from Keflavík.",
+    published: "2026-12-21",
+    readMinutes: 6,
+    tags: ["Reykjavik", "Iceland", "New Year", "Christmas", "Winter", "City break"],
+    photo: "reykjavikSkyline",
   },
   {
     slug: "lisbon-christmas-new-year-2026",

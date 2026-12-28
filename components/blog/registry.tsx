@@ -1,6 +1,9 @@
 import { PHOTOS, Photo } from "@/components/blog/Photo";
 import { AthensChristmasNewYear2026 } from "@/components/blog/posts/AthensChristmasNewYear2026";
+import { RioReveillonCopacabana2027 } from "@/components/blog/posts/RioReveillonCopacabana2027";
+import { HarbinIceSnowWorld2027 } from "@/components/blog/posts/HarbinIceSnowWorld2027";
 import { OsakaWinterLights2026 } from "@/components/blog/posts/OsakaWinterLights2026";
+import { ReykjavikNewYear2026 } from "@/components/blog/posts/ReykjavikNewYear2026";
 import { LisbonChristmasNewYear2026 } from "@/components/blog/posts/LisbonChristmasNewYear2026";
 import { KrakowChristmasMarket2026 } from "@/components/blog/posts/KrakowChristmasMarket2026";
 import { HurghadaRedSeaWinterSun2026 } from "@/components/blog/posts/HurghadaRedSeaWinterSun2026";
@@ -39,9 +42,21 @@ export const POSTS: Record<
     Body: AthensChristmasNewYear2026,
     Hero: (props) => <Photo photo={PHOTOS.athensAcropolisGolden} {...props} />,
   },
+  "rio-reveillon-copacabana-2027": {
+    Body: RioReveillonCopacabana2027,
+    Hero: (props) => <Photo photo={PHOTOS.rioCopacabanaSkyline} {...props} />,
+  },
+  "harbin-ice-snow-world-2027": {
+    Body: HarbinIceSnowWorld2027,
+    Hero: (props) => <Photo photo={PHOTOS.harbinIceFerrisWheel} {...props} />,
+  },
   "osaka-winter-lights-2026": {
     Body: OsakaWinterLights2026,
     Hero: (props) => <Photo photo={PHOTOS.osakaTreesLights} {...props} />,
+  },
+  "reykjavik-new-year-2026": {
+    Body: ReykjavikNewYear2026,
+    Hero: (props) => <Photo photo={PHOTOS.reykjavikSkyline} {...props} />,
   },
   "lisbon-christmas-new-year-2026": {
     Body: LisbonChristmasNewYear2026,
