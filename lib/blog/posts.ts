@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "harbin-ice-snow-world-2027",
+    title: "Harbin Ice and Snow World 2026/27: dates, ¥328 tickets, Frozen zone and how to get to the park",
+    description:
+      "Harbin Ice and Snow World opened on 16 Dec 2026, bigger than ever. Ticket prices, New Year's Eve sellout, Sun Island, cold tips and how to reach the park.",
+    published: "2026-12-28",
+    readMinutes: 6,
+    tags: ["Harbin", "China", "Ice festival", "Winter", "Asia"],
+    photo: "harbinIceFerrisWheel",
+  },
+  {
     slug: "osaka-winter-lights-2026",
     title: "Osaka winter lights 2026: free Midosuji walk to 31 Dec, Nakanoshima shows to 25 Dec and what to eat",
     description:

@@ -27,6 +27,10 @@ const U = "https://unsplash.com/photos/";
 
 /** Photos used on the blog (all checked: "Free to use under the Unsplash License", 2026-11-18). */
 export const PHOTOS = {
+  // Blog post harbin-ice-snow-world-2027 (checked 2026-12-28: Free to use under the Unsplash License; Harbin, China).
+  harbinIceFerrisWheel: { id: "photo-1716308352490-271359910f14", alt: "Ice sculptures and a Ferris wheel at Harbin Ice and Snow World", by: "lin zhaohai", page: `${U}HjnrjKUUhlY` },
+  harbinSaintSophia: { id: "photo-1644471397613-934d7cecc88b", alt: "Saint Sophia Cathedral in Harbin at night", by: "Max Zhang", page: `${U}6xu5uCezzm0` },
+  harbinIceCastle: { id: "photo-1552418033-d68b553926d2", alt: "A white ice castle at Harbin Ice World", by: "Erica Li", page: `${U}HsqB3X2tiOA` },
   // Blog post osaka-winter-lights-2026 (checked 2026-12-21: Free to use under the Unsplash License; pages say Osaka, Japan).
   osakaTreesLights: { id: "photo-1681913784306-680ad6c9269d", alt: "Trees wrapped in lights at night in Osaka, Japan", by: "Daniel Newman", page: `${U}5YqNUXmWCiM` },
   osakaDotonboriLanterns: { id: "photo-1786384454651-0ccd12287f5c", alt: "Paper lanterns along a bridge railing near Dotonbori in Osaka at night", by: "Stefan Szankowski", page: `${U}_SmxJvIdtz0` },
