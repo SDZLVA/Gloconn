@@ -27,6 +27,10 @@ const U = "https://unsplash.com/photos/";
 
 /** Photos used on the blog (all checked: "Free to use under the Unsplash License", 2026-11-18). */
 export const PHOTOS = {
+  // Blog post rio-reveillon-copacabana-2027 (checked 2026-12-28: Free to use under the Unsplash License; pages say Rio de Janeiro, Brazil).
+  rioCopacabanaSkyline: { id: "photo-1785772634807-ab48aa0ae728", alt: "Copacabana beach, ocean waves and the city skyline in Rio de Janeiro", by: "Ben Tripp", page: `${U}LphLcWRvXTU` },
+  rioSugarloafCableCar: { id: "photo-1627218562244-f7e84f214fab", alt: "A cable car on Sugarloaf Mountain above Rio de Janeiro", by: "FUJIDUDEZ", page: `${U}MsT4tHdi0MM` },
+  rioChristSunset: { id: "photo-1775958489123-2101d2be03d4", alt: "Christ the Redeemer statue overlooking Rio de Janeiro at sunset", by: "Alan Aprilio", page: `${U}zUJFq4YOYIQ` },
   // Blog post osaka-winter-lights-2026 (checked 2026-12-21: Free to use under the Unsplash License; pages say Osaka, Japan).
   osakaTreesLights: { id: "photo-1681913784306-680ad6c9269d", alt: "Trees wrapped in lights at night in Osaka, Japan", by: "Daniel Newman", page: `${U}5YqNUXmWCiM` },
   osakaDotonboriLanterns: { id: "photo-1786384454651-0ccd12287f5c", alt: "Paper lanterns along a bridge railing near Dotonbori in Osaka at night", by: "Stefan Szankowski", page: `${U}_SmxJvIdtz0` },

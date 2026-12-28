@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "rio-reveillon-copacabana-2027",
+    title: "Rio New Year's Eve 2027: Copacabana plan, metro passport, road closures and what to bring",
+    description:
+      "Rio expects 2.5 million on Copacabana on 31 Dec: free stages, 12 minutes of fireworks and 2,027 drones. Metro passport, closures and banned items.",
+    published: "2026-12-28",
+    readMinutes: 6,
+    tags: ["Rio de Janeiro", "Brazil", "New Year", "Réveillon", "Copacabana", "Winter sun"],
+    photo: "rioCopacabanaSkyline",
+  },
+  {
     slug: "osaka-winter-lights-2026",
     title: "Osaka winter lights 2026: free Midosuji walk to 31 Dec, Nakanoshima shows to 25 Dec and what to eat",
     description:
