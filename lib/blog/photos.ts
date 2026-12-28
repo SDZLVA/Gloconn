@@ -27,6 +27,10 @@ const U = "https://unsplash.com/photos/";
 
 /** Photos used on the blog (all checked: "Free to use under the Unsplash License", 2026-11-18). */
 export const PHOTOS = {
+  // Blog post athens-christmas-new-year-2026 (checked 2026-12-28: Free to use under the Unsplash License; pages say Athens, Greece).
+  athensAcropolisGolden: { id: "photo-1603565816030-6b389eeb23cb", alt: "The Parthenon and the Acropolis ruins seen from Filopappou hill in Athens", by: "Constantinos Kollias", page: `${U}yqBvJJ8jGBQ` },
+  athensSyntagmaParliament: { id: "photo-1747560249491-25708b62b71a", alt: "The Greek Parliament building above Syntagma Square in Athens", by: "Adrien Olichon", page: `${U}Pz4GKAw23p8` },
+  athensParthenonHill: { id: "photo-1681507933900-d8eaf9bb29e6", alt: "The Parthenon on the Acropolis hill in Athens", by: "Z Guan", page: `${U}QUA9ETkq0kA` },
   // Blog post osaka-winter-lights-2026 (checked 2026-12-21: Free to use under the Unsplash License; pages say Osaka, Japan).
   osakaTreesLights: { id: "photo-1681913784306-680ad6c9269d", alt: "Trees wrapped in lights at night in Osaka, Japan", by: "Daniel Newman", page: `${U}5YqNUXmWCiM` },
   osakaDotonboriLanterns: { id: "photo-1786384454651-0ccd12287f5c", alt: "Paper lanterns along a bridge railing near Dotonbori in Osaka at night", by: "Stefan Szankowski", page: `${U}_SmxJvIdtz0` },

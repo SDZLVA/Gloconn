@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "athens-christmas-new-year-2026",
+    title: "Athens at Christmas and New Year 2026/27: free Syntagma concert, villages to 7 Jan and how to get there",
+    description:
+      "Athens is a top trending Christmas and New Year pick. Free Syntagma concert on 31 Dec, villages to 7 Jan, airport metro and what to check before you go.",
+    published: "2026-12-28",
+    readMinutes: 6,
+    tags: ["Athens", "Greece", "Christmas", "New Year", "Winter", "City break"],
+    photo: "athensAcropolisGolden",
+  },
+  {
     slug: "osaka-winter-lights-2026",
     title: "Osaka winter lights 2026: free Midosuji walk to 31 Dec, Nakanoshima shows to 25 Dec and what to eat",
     description:
