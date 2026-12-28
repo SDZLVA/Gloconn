@@ -34,6 +34,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["Athens", "Greece", "Christmas", "New Year", "Winter", "City break"],
     photo: "athensAcropolisGolden",
+  },
+  {
     slug: "rio-reveillon-copacabana-2027",
     title: "Rio New Year's Eve 2027: Copacabana plan, metro passport, road closures and what to bring",
     description:
@@ -42,6 +44,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["Rio de Janeiro", "Brazil", "New Year", "Réveillon", "Copacabana", "Winter sun"],
     photo: "rioCopacabanaSkyline",
+  },
+  {
     slug: "harbin-ice-snow-world-2027",
     title: "Harbin Ice and Snow World 2026/27: dates, ¥328 tickets, Frozen zone and how to get to the park",
     description:
@@ -60,6 +64,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["Osaka", "Japan", "Winter lights", "Illumination", "New Year", "Winter"],
     photo: "osakaTreesLights",
+  },
+  {
     slug: "reykjavik-new-year-2026",
     title: "Reykjavik New Year's Eve 2026: bonfires, fireworks, Yule Lads and how to get from the airport",
     description:

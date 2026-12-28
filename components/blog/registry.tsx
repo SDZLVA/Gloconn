@@ -41,9 +41,11 @@ export const POSTS: Record<
   "athens-christmas-new-year-2026": {
     Body: AthensChristmasNewYear2026,
     Hero: (props) => <Photo photo={PHOTOS.athensAcropolisGolden} {...props} />,
+  },
   "rio-reveillon-copacabana-2027": {
     Body: RioReveillonCopacabana2027,
     Hero: (props) => <Photo photo={PHOTOS.rioCopacabanaSkyline} {...props} />,
+  },
   "harbin-ice-snow-world-2027": {
     Body: HarbinIceSnowWorld2027,
     Hero: (props) => <Photo photo={PHOTOS.harbinIceFerrisWheel} {...props} />,
@@ -51,6 +53,7 @@ export const POSTS: Record<
   "osaka-winter-lights-2026": {
     Body: OsakaWinterLights2026,
     Hero: (props) => <Photo photo={PHOTOS.osakaTreesLights} {...props} />,
+  },
   "reykjavik-new-year-2026": {
     Body: ReykjavikNewYear2026,
     Hero: (props) => <Photo photo={PHOTOS.reykjavikSkyline} {...props} />,
