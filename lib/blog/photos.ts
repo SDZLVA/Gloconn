@@ -35,6 +35,10 @@ export const PHOTOS = {
   osakaTreesLights: { id: "photo-1681913784306-680ad6c9269d", alt: "Trees wrapped in lights at night in Osaka, Japan", by: "Daniel Newman", page: `${U}5YqNUXmWCiM` },
   osakaDotonboriLanterns: { id: "photo-1786384454651-0ccd12287f5c", alt: "Paper lanterns along a bridge railing near Dotonbori in Osaka at night", by: "Stefan Szankowski", page: `${U}_SmxJvIdtz0` },
   osakaTsutenkaku: { id: "photo-1778758149416-349404077728", alt: "Tsutenkaku Tower lit up at night in Osaka", by: "Ricky T", page: `${U}ZIrRunyFGSg` },
+  // Blog post reykjavik-new-year-2026 (checked 2026-12-21: Free to use under the Unsplash License; pages say Reykjavík, Iceland).
+  reykjavikSkyline: { id: "photo-1786484808199-02350d700fde", alt: "Reykjavik skyline with Hallgrímskirkja church at sunset", by: "Oskar Kadaksoo", page: `${U}ycZfsztO1Ww` },
+  reykjavikColourful: { id: "photo-1762339863587-ec68da099cd8", alt: "Street with colourful buildings in Reykjavik with the city skyline behind", by: "Vivek", page: `${U}OuNvIgTFoWo` },
+  reykjavikSunset: { id: "photo-1769566338145-ff7cef4520bf", alt: "Buildings in Reykjavik under a sunset sky", by: "Kevin Zhou", page: `${U}4MzGWRj3dwk` },
   // Blog post lisbon-christmas-new-year-2026 (checked 2026-12-19: Free to use under the Unsplash License; pages say Lisbon / Lisboa, Portugal).
   lisbonWonderland: { id: "photo-1639143099806-c478c2a2864c", alt: "Ferris wheel and Christmas lights in Lisbon", by: "Letícia Fracalossi", page: `${U}OPfXoPU9gTE` },
   lisbonRossioMarket: { id: "photo-1701008535147-f4b1e41cc836", alt: "The Christmas market on Rossio Square in Lisbon", by: "Ivan Rohovchenko", page: `${U}XweSRIKndVc` },

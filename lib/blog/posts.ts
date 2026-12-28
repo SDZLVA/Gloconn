@@ -44,6 +44,14 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readMinutes: 6,
     tags: ["Osaka", "Japan", "Winter lights", "Illumination", "New Year", "Winter"],
     photo: "osakaTreesLights",
+    slug: "reykjavik-new-year-2026",
+    title: "Reykjavik New Year's Eve 2026: bonfires, fireworks, Yule Lads and how to get from the airport",
+    description:
+      "Reykjavik's free New Year's Eve: ten bonfires, midnight fireworks, Yule Lads to 24 Dec. Dates, food, flights and how to reach the centre from Keflavík.",
+    published: "2026-12-21",
+    readMinutes: 6,
+    tags: ["Reykjavik", "Iceland", "New Year", "Christmas", "Winter", "City break"],
+    photo: "reykjavikSkyline",
   },
   {
     slug: "lisbon-christmas-new-year-2026",
