@@ -1,5 +1,6 @@
 import { PHOTOS, Photo } from "@/components/blog/Photo";
 import { AthensChristmasNewYear2026 } from "@/components/blog/posts/AthensChristmasNewYear2026";
+import { RioReveillonCopacabana2027 } from "@/components/blog/posts/RioReveillonCopacabana2027";
 import { OsakaWinterLights2026 } from "@/components/blog/posts/OsakaWinterLights2026";
 import { ReykjavikNewYear2026 } from "@/components/blog/posts/ReykjavikNewYear2026";
 import { LisbonChristmasNewYear2026 } from "@/components/blog/posts/LisbonChristmasNewYear2026";
@@ -39,6 +40,9 @@ export const POSTS: Record<
   "athens-christmas-new-year-2026": {
     Body: AthensChristmasNewYear2026,
     Hero: (props) => <Photo photo={PHOTOS.athensAcropolisGolden} {...props} />,
+  "rio-reveillon-copacabana-2027": {
+    Body: RioReveillonCopacabana2027,
+    Hero: (props) => <Photo photo={PHOTOS.rioCopacabanaSkyline} {...props} />,
   },
   "osaka-winter-lights-2026": {
     Body: OsakaWinterLights2026,
