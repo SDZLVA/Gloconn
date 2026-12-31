@@ -26,6 +26,16 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "hanoi-tet-lunar-new-year-2027",
+    title: "Hanoi for Tet 2027: Lunar New Year on 6 Feb, flower markets, closures and how to get around",
+    description:
+      "Tet starts 6 Feb 2027 with a 7-day break. Hanoi flower market, what closes, new direct flights and how to reach the Old Quarter from the airport.",
+    published: "2026-12-31",
+    readMinutes: 6,
+    tags: ["Hanoi", "Vietnam", "Tet", "Lunar New Year", "Asia", "City break"],
+    photo: "hanoiTurtleTower",
+  },
+  {
     slug: "athens-christmas-new-year-2026",
     title: "Athens at Christmas and New Year 2026/27: free Syntagma concert, villages to 7 Jan and how to get there",
     description:

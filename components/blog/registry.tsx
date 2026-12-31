@@ -1,4 +1,5 @@
 import { PHOTOS, Photo } from "@/components/blog/Photo";
+import { HanoiTetLunarNewYear2027 } from "@/components/blog/posts/HanoiTetLunarNewYear2027";
 import { AthensChristmasNewYear2026 } from "@/components/blog/posts/AthensChristmasNewYear2026";
 import { RioReveillonCopacabana2027 } from "@/components/blog/posts/RioReveillonCopacabana2027";
 import { HarbinIceSnowWorld2027 } from "@/components/blog/posts/HarbinIceSnowWorld2027";
@@ -38,6 +39,10 @@ export const POSTS: Record<
   string,
   { Body: (props: { today: string }) => React.ReactNode; Hero?: (props: { priority?: boolean; credit?: boolean }) => React.ReactNode }
 > = {
+  "hanoi-tet-lunar-new-year-2027": {
+    Body: HanoiTetLunarNewYear2027,
+    Hero: (props) => <Photo photo={PHOTOS.hanoiTurtleTower} {...props} />,
+  },
   "athens-christmas-new-year-2026": {
     Body: AthensChristmasNewYear2026,
     Hero: (props) => <Photo photo={PHOTOS.athensAcropolisGolden} {...props} />,
