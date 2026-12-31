@@ -27,6 +27,10 @@ const U = "https://unsplash.com/photos/";
 
 /** Photos used on the blog (all checked: "Free to use under the Unsplash License", 2026-11-18). */
 export const PHOTOS = {
+  // Blog post hanoi-tet-lunar-new-year-2027 (checked 2026-12-31: Free to use under the Unsplash License; pages say Hanoi, Vietnam).
+  hanoiTurtleTower: { id: "photo-1616486410185-81af2d32a2af", alt: "Turtle Tower on Hoan Kiem Lake in Hanoi", by: "Eden Constantino", page: `${U}S11RcknCoH0` },
+  hanoiRedPagoda: { id: "photo-1553851919-596510268b99", alt: "A red brick pagoda in Hanoi", by: "David Emrich", page: `${U}g2ejBYKMWxM` },
+  hanoiGoldenHour: { id: "photo-1509030450996-dd1a26dda07a", alt: "Hanoi skyline under clouds at golden hour", by: "Minh Luu", page: `${U}XZHK8gR1xh4` },
   // Blog post athens-christmas-new-year-2026 (checked 2026-12-28: Free to use under the Unsplash License; pages say Athens, Greece).
   athensAcropolisGolden: { id: "photo-1603565816030-6b389eeb23cb", alt: "The Parthenon and the Acropolis ruins seen from Filopappou hill in Athens", by: "Constantinos Kollias", page: `${U}yqBvJJ8jGBQ` },
   athensSyntagmaParliament: { id: "photo-1747560249491-25708b62b71a", alt: "The Greek Parliament building above Syntagma Square in Athens", by: "Adrien Olichon", page: `${U}Pz4GKAw23p8` },
